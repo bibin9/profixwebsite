@@ -215,3 +215,9 @@ a,button,select,input,label{touch-action:manipulation}
  .ledger dd{font-size:.95rem;overflow:hidden;text-overflow:ellipsis}
 }
 @media(orientation:landscape) and (max-height:520px){.ledger dt{font-size:.75rem}}
+/* phones: the step card stays pinned under the header while its step is on screen */
+@media(max-width:720px) and (orientation:portrait){
+ .step{align-items:flex-start;padding:0 var(--edge);min-height:100svh}
+ .step-card{position:sticky;top:74px;margin-top:74px;box-shadow:0 14px 40px -12px #0b153080}
+ .journey .step:last-child{min-height:calc(100svh + var(--ch,150px))}
+}
