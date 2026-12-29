@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory · PROfix ERP</title>
+  <meta name="description" content="See what is on hand, what is reserved for orders and what is moving between warehouses.">
+  <meta name="theme-color" content="#111b32">
+  <link rel="icon" href="assets/profix.svg">
+  <link rel="preload" href="assets/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ecosystem-3d.css">
+  <link rel="stylesheet" href="pages.css">
+  <script defer src="pages.js"></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar on">
+    <a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix</span></a>
+    <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Main navigation"><a href="ecosystem-3d.html">Overview</a><a href="sales.html">Sales</a><a href="inventory.html" aria-current="page">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="operations.html#modules">All modules</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
+  </header>
+  <main id="main">
+    <section class="phero" aria-labelledby="module-title">
+      <div class="wrap phero-in">
+        <div class="phero-copy">
+          <p class="kicker">Inventory</p>
+          <h1 id="module-title">Know what you can ship.</h1>
+          <p>See what is on hand, what is reserved for orders and what is moving between warehouses.</p>
+          <div class="row"><a class="btn bright" href="#lifecycle" data-lc-start>Play the lifecycle</a><a class="btn ghost" href="ecosystem-3d.html#step-4">See it in the 3D city</a></div>
+        </div>
+        <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Inventory</span><span>Sample data</span></div>
+          <div class="screen-body"><div class="screen-head"><h2>Inventory overview</h2><span>May 2026, all branches</span></div>
+          <dl class="kpis k3"><div><dt>On hand</dt><dd>300 units</dd></div><div><dt>Reserved</dt><dd>60 units</dd></div><div><dt>Available</dt><dd>240 units</dd></div></dl>
+          <div class="screen-cols"><figure><figcaption>Available stock by warehouse</figcaption><ul class="bars"><li><div><span>Dubai Main</span><strong>160</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Abu Dhabi</span><strong>52</strong></div><i style="--fill:32.5%"></i></li><li><div><span>Sharjah</span><strong>28</strong></div><i style="--fill:17.5%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Movement</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">GRN-0216</th><td>Goods receipt</td><td><span class="state ok">Received</span></td></tr><tr><th scope="row">TRF-0062</th><td>Stock transfer</td><td><span class="state mid">In transit</span></td></tr><tr><th scope="row">DN-0528</th><td>Delivery</td><td><span class="state info">Dispatched</span></td></tr></tbody></table></div></div></div></div></div>
+      </div>
+    </section>
+    <section class="lc" id="lifecycle" aria-labelledby="lc-title">
+      <div class="wrap">
+        <div class="lc-head"><h2 id="lc-title">Watch one stock cycle, start to finish.</h2><p>Press play, or pick any step. The figures change as the work moves through PROfix.</p></div>
+        <div class="lc-box" data-lc>
+          <div class="console lc-console">
+            <div class="console-top">
+              <button type="button" class="btn solid play" data-lc-play>Play lifecycle</button>
+              <ol class="rail" aria-label="Inventory lifecycle"><li><button type="button" data-step="0" aria-pressed="true"><span>Low stock</span></button></li><li><button type="button" data-step="1" aria-pressed="false"><span>Transfer</span></button></li><li><button type="button" data-step="2" aria-pressed="false"><span>Dispatch</span></button></li><li><button type="button" data-step="3" aria-pressed="false"><span>Receive</span></button></li><li><button type="button" data-step="4" aria-pressed="false"><span>Pick for an order</span></button></li><li><button type="button" data-step="5" aria-pressed="false"><span>Stock count</span></button></li></ol>
+            </div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-copy" aria-live="polite">
+              <p class="step-count" data-lc-count>Step 1 of 6</p>
+              <h3 data-lc-title>Low stock</h3>
+              <p data-lc-text>Sharjah is down to six LED panels, below its reorder level of ten. It shows on the branch’s low-stock list.</p>
+              <div class="lc-progress" aria-hidden="true"><i data-lc-bar></i></div>
+            </div>
+            <div class="stage3d"><div class="screen lc-screen">
+              <div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Inventory</span><span>Sample data</span></div>
+              <div class="screen-body">
+                <div class="doc-head"><strong data-lc-doc>LED-12</strong><span class="state mid" data-lc-status>Low stock</span></div>
+                <dl class="doc-fields" data-lc-fields><div><dt>Sharjah</dt><dd>6 units</dd></div><div><dt>Reorder level</dt><dd>10</dd></div><div><dt>Dubai Main</dt><dd>84 units</dd></div></dl>
+                <dl class="kpis k4" data-lc-metrics><div><dt>Dubai Main</dt><dd>84</dd></div><div><dt>Sharjah</dt><dd>6</dd></div><div><dt>In transit</dt><dd>0</dd></div><div><dt>Reserved</dt><dd>0</dd></div></dl>
+              </div>
+            </div></div>
+          </div>
+          <script type="application/json" data-lc-data>{"mk": ["Dubai Main", "Sharjah", "In transit", "Reserved"], "steps": [{"t": "Low stock", "d": "Sharjah is down to six LED panels, below its reorder level of ten. It shows on the branch’s low-stock list.", "doc": "LED-12", "status": "Low stock", "tone": "mid", "fields": [["Sharjah", "6 units"], ["Reorder level", "10"], ["Dubai Main", "84 units"]], "m": ["84", "6", "0", "0"]}, {"t": "Transfer", "d": "Transfer 20 raises a draft with the item, source and destination already filled in.", "doc": "TRF-0063", "status": "Draft", "tone": "info", "fields": [["From", "Dubai Main"], ["To", "Sharjah Branch"], ["Quantity", "20 units"]], "m": ["84", "6", "0", "0"]}, {"t": "Dispatch", "d": "Dubai Main dispatches the transfer. The twenty units are counted as in transit.", "doc": "TRF-0063", "status": "In transit", "tone": "mid", "fields": [["Dispatched", "20 units"], ["Driver", "Sharjah run"], ["Ledger", "DSP posted"]], "m": ["64", "6", "20", "0"]}, {"t": "Receive", "d": "Sharjah receives the quantities. The item drops off the low-stock list.", "doc": "TRF-0063", "status": "Received", "tone": "ok", "fields": [["Received", "20 units"], ["Sharjah now", "26 units"], ["Ledger", "RCV posted"]], "m": ["64", "26", "0", "0"]}, {"t": "Pick for an order", "d": "A sales order reserves eight units and a pick list goes to the Sharjah store.", "doc": "PL-0210", "status": "Picking", "tone": "mid", "fields": [["Order", "SO-1085"], ["Reserved", "8 units"], ["Store", "Sharjah"]], "m": ["64", "26", "0", "8"]}, {"t": "Stock count", "d": "The month-end count matches the system, so no write-off is needed.", "doc": "SC-0044", "status": "Matched", "tone": "ok", "fields": [["Counted", "18 free + 8 reserved"], ["Difference", "0"], ["Approved by", "Warehouse supervisor"]], "m": ["64", "26", "0", "8"]}]}</script>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">The inventory workflow.</h2>
+      <ol class="flowline"><li><h3>Receive stock</h3><p>Record delivered quantities against the warehouse and its purchase order.</p></li><li><h3>Reserve for orders</h3><p>Distinguish stock ready to promise from units already reserved for customers.</p></li><li><h3>Transfer or dispatch</h3><p>Follow movements between branches and record goods leaving for customers.</p></li></ol>
+    </section>
+    <section class="sec feats-sec" aria-labelledby="feat-title">
+      <div class="wrap"><h2 id="feat-title">What your team gets.</h2><ul class="feats"><li><h3>Stock by location</h3><p>See each item’s available and reserved stock in every warehouse, against its reorder level.</p></li><li><h3>Transfers you can follow</h3><p>Dispatch, in transit and received are separate steps, so stock on the road is never lost from view.</p></li><li><h3>Batches, expiry and serials</h3><p>Track batch and expiry dates or serial numbers on the items that need them.</p></li><li><h3>Counts and write-offs</h3><p>Run stock counts and record damage with a reason, so the books always match the shelf.</p></li><li><h3>Quality inspections</h3><p>Hold goods for inspection when they arrive or leave production.</p></li><li><h3>A full movement history</h3><p>Every receipt, transfer and delivery is in the movement ledger, linked to the document behind it.</p></li></ul></div>
+    </section>
+    <section class="wrap sec" aria-labelledby="related-title">
+      <h2 id="related-title">Continue the workflow.</h2>
+      <ul class="related three"><li><a href="purchasing.html"><strong>Purchasing</strong><span>Follow requests, supplier orders and goods receipts in one workflow.</span></a></li><li><a href="sales.html"><strong>Sales</strong><span>Track every order from the first quote through fulfilment and invoicing.</span></a></li><li><a href="manufacturing.html"><strong>Manufacturing</strong><span>Plan production, run work orders and know what each unit really cost.</span></a></li></ul>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-in">
+        <div><h2 id="cta-title">See it with your own numbers.</h2><p>Try the working ERP with sample data, or follow an order through the 3D city.</p></div>
+        <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix</span></a>
+      <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
+      <nav aria-label="Modules"><h2>Modules</h2><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="crm.html">CRM</a><a href="hr.html">HR &amp; Payroll</a><a href="manufacturing.html">Manufacturing</a><a href="projects.html">Projects &amp; Contracting</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfix</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="https://bibin9.github.io/TradeERP/">Live ERP demo</a></nav>
+      <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
+    </div>
+  </footer>
+</body>
+</html>

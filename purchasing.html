@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchasing · PROfix ERP</title>
+  <meta name="description" content="Follow requests, supplier orders and goods receipts in one workflow.">
+  <meta name="theme-color" content="#111b32">
+  <link rel="icon" href="assets/profix.svg">
+  <link rel="preload" href="assets/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ecosystem-3d.css">
+  <link rel="stylesheet" href="pages.css">
+  <script defer src="pages.js"></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar on">
+    <a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix</span></a>
+    <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Main navigation"><a href="ecosystem-3d.html">Overview</a><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html" aria-current="page">Purchasing</a><a href="finance.html">Finance</a><a href="operations.html#modules">All modules</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
+  </header>
+  <main id="main">
+    <section class="phero" aria-labelledby="module-title">
+      <div class="wrap phero-in">
+        <div class="phero-copy">
+          <p class="kicker">Purchasing</p>
+          <h1 id="module-title">See what’s ordered and what’s due.</h1>
+          <p>Follow requests, supplier orders and goods receipts in one workflow.</p>
+          <div class="row"><a class="btn bright" href="#lifecycle" data-lc-start>Play the lifecycle</a><a class="btn ghost" href="ecosystem-3d.html#explore">See it in the 3D city</a></div>
+        </div>
+        <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Purchasing</span><span>Sample data</span></div>
+          <div class="screen-body"><div class="screen-head"><h2>Purchasing overview</h2><span>May 2026, all branches</span></div>
+          <dl class="kpis k3"><div><dt>Open purchase orders</dt><dd>18</dd></div><div><dt>Due this week</dt><dd>6</dd></div><div><dt>Awaiting receipt</dt><dd>12</dd></div></dl>
+          <div class="screen-cols"><figure><figcaption>Open purchase orders by status</figcaption><ul class="bars"><li><div><span>Awaiting receipt</span><strong>12</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Part received</span><strong>4</strong></div><i style="--fill:33.3%"></i></li><li><div><span>Under review</span><strong>2</strong></div><i style="--fill:16.7%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Delivery</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">PO-0418</th><td>Dubai Main</td><td><span class="state mid">Awaiting receipt</span></td></tr><tr><th scope="row">PO-0417</th><td>Abu Dhabi</td><td><span class="state info">Part received</span></td></tr><tr><th scope="row">PO-0416</th><td>Sharjah</td><td><span class="state ok">Received</span></td></tr></tbody></table></div></div></div></div></div>
+      </div>
+    </section>
+    <section class="lc" id="lifecycle" aria-labelledby="lc-title">
+      <div class="wrap">
+        <div class="lc-head"><h2 id="lc-title">Watch one purchase, start to finish.</h2><p>Press play, or pick any step. The figures change as the work moves through PROfix.</p></div>
+        <div class="lc-box" data-lc>
+          <div class="console lc-console">
+            <div class="console-top">
+              <button type="button" class="btn solid play" data-lc-play>Play lifecycle</button>
+              <ol class="rail" aria-label="Purchasing lifecycle"><li><button type="button" data-step="0" aria-pressed="true"><span>Material request</span></button></li><li><button type="button" data-step="1" aria-pressed="false"><span>Use spare stock first</span></button></li><li><button type="button" data-step="2" aria-pressed="false"><span>Supplier quotes</span></button></li><li><button type="button" data-step="3" aria-pressed="false"><span>Purchase order</span></button></li><li><button type="button" data-step="4" aria-pressed="false"><span>Goods receipt</span></button></li><li><button type="button" data-step="5" aria-pressed="false"><span>Three-way match</span></button></li></ol>
+            </div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-copy" aria-live="polite">
+              <p class="step-count" data-lc-count>Step 1 of 6</p>
+              <h3 data-lc-title>Material request</h3>
+              <p data-lc-text>Abu Dhabi asks for 120 LED drivers. A manager approves the request before anything is bought.</p>
+              <div class="lc-progress" aria-hidden="true"><i data-lc-bar></i></div>
+            </div>
+            <div class="stage3d"><div class="screen lc-screen">
+              <div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Purchasing</span><span>Sample data</span></div>
+              <div class="screen-body">
+                <div class="doc-head"><strong data-lc-doc>MR-0091</strong><span class="state ok" data-lc-status>Approved</span></div>
+                <dl class="doc-fields" data-lc-fields><div><dt>Branch</dt><dd>Abu Dhabi</dd></div><div><dt>Item</dt><dd>LED driver 40W</dd></div><div><dt>Needed by</dt><dd>Next week</dd></div></dl>
+                <dl class="kpis k4" data-lc-metrics><div><dt>Requested</dt><dd>120</dd></div><div><dt>From stock</dt><dd>0</dd></div><div><dt>Ordered</dt><dd>0</dd></div><div><dt>Received</dt><dd>0</dd></div></dl>
+              </div>
+            </div></div>
+          </div>
+          <script type="application/json" data-lc-data>{"mk": ["Requested", "From stock", "Ordered", "Received"], "steps": [{"t": "Material request", "d": "Abu Dhabi asks for 120 LED drivers. A manager approves the request before anything is bought.", "doc": "MR-0091", "status": "Approved", "tone": "ok", "fields": [["Branch", "Abu Dhabi"], ["Item", "LED driver 40W"], ["Needed by", "Next week"]], "m": ["120", "0", "0", "0"]}, {"t": "Use spare stock first", "d": "Transfer what’s spare moves 40 drivers from Dubai Main, where stock is above its reorder level.", "doc": "TRF-0064", "status": "Draft", "tone": "info", "fields": [["From", "Dubai Main"], ["Quantity", "40"], ["Still to buy", "80"]], "m": ["120", "40", "0", "0"]}, {"t": "Supplier quotes", "d": "Three suppliers quote for the other 80. PROfix compares price and lead time and marks the lowest.", "doc": "RFQ-0033", "status": "Compared", "tone": "info", "fields": [["Lowest", "AED 38 a unit"], ["Lead time", "5 days"], ["Suppliers", "3"]], "m": ["120", "40", "0", "0"]}, {"t": "Purchase order", "d": "The award raises a purchase order at the quoted price, inside the approval limit.", "doc": "PO-0419", "status": "Approved", "tone": "ok", "fields": [["Supplier", "Gulf Electro Supply"], ["Value", "AED 3,040"], ["Approval", "Within limit"]], "m": ["120", "40", "80", "0"]}, {"t": "Goods receipt", "d": "Sixty drivers arrive. The receipt records them and keeps the other twenty open.", "doc": "GRN-0217", "status": "Part received", "tone": "mid", "fields": [["Received", "60 of 80"], ["Warehouse", "Abu Dhabi"], ["Outstanding", "20"]], "m": ["120", "40", "80", "60"]}, {"t": "Three-way match", "d": "The supplier’s bill matches the order price and the quantity received, so it can be paid.", "doc": "BILL-0343", "status": "Matched", "tone": "ok", "fields": [["Bill", "AED 2,280"], ["Order × received", "AED 2,280"], ["Status", "Ready to pay"]], "m": ["120", "40", "80", "60"]}]}</script>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">The purchasing workflow.</h2>
+      <ol class="flowline"><li><h3>Review demand</h3><p>Start with an internal request or a stock replenishment need.</p></li><li><h3>Raise the order</h3><p>Confirm the supplier, quantities, expected costs and delivery location.</p></li><li><h3>Receive the goods</h3><p>Record delivered quantities and see what is still outstanding before invoice review.</p></li></ol>
+    </section>
+    <section class="sec feats-sec" aria-labelledby="feat-title">
+      <div class="wrap"><h2 id="feat-title">What your team gets.</h2><ul class="feats"><li><h3>Requests with approval</h3><p>A branch raises a material request, and a manager approves it before anything is bought.</p></li><li><h3>Supplier quotes side by side</h3><p>Compare prices and lead times. Choosing a supplier that isn’t the cheapest needs a reason.</p></li><li><h3>Three-way match</h3><p>If a supplier’s bill differs from the order price and received quantity, it is held until someone reviews it.</p></li><li><h3>Landed costs</h3><p>Spread freight, duty and clearing over the goods they brought in, so item costs are true.</p></li><li><h3>LCs and trust receipts</h3><p>Open a letter of credit, record the shipping documents and settle the bill from the bank or as a trust receipt loan.</p></li><li><h3>Supplier scorecards</h3><p>See each supplier’s on-time delivery, price and quality, alongside their last rates.</p></li></ul></div>
+    </section>
+    <section class="wrap sec" aria-labelledby="related-title">
+      <h2 id="related-title">Continue the workflow.</h2>
+      <ul class="related three"><li><a href="inventory.html"><strong>Inventory</strong><span>See what is on hand, what is reserved for orders and what is moving between warehouses.</span></a></li><li><a href="finance.html"><strong>Finance</strong><span>Review customer balances, supplier bills and payments alongside the transactions that created them.</span></a></li><li><a href="manufacturing.html"><strong>Manufacturing</strong><span>Plan production, run work orders and know what each unit really cost.</span></a></li></ul>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-in">
+        <div><h2 id="cta-title">See it with your own numbers.</h2><p>Try the working ERP with sample data, or follow an order through the 3D city.</p></div>
+        <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix</span></a>
+      <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
+      <nav aria-label="Modules"><h2>Modules</h2><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="crm.html">CRM</a><a href="hr.html">HR &amp; Payroll</a><a href="manufacturing.html">Manufacturing</a><a href="projects.html">Projects &amp; Contracting</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfix</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="https://bibin9.github.io/TradeERP/">Live ERP demo</a></nav>
+      <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manufacturing · PROfix ERP</title>
+  <meta name="description" content="Plan production, run work orders and know what each unit really cost.">
+  <meta name="theme-color" content="#111b32">
+  <link rel="icon" href="assets/profix.svg">
+  <link rel="preload" href="assets/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ecosystem-3d.css">
+  <link rel="stylesheet" href="pages.css">
+  <script defer src="pages.js"></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar on">
+    <a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix</span></a>
+    <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Main navigation"><a href="ecosystem-3d.html">Overview</a><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="operations.html#modules">All modules</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
+  </header>
+  <main id="main">
+    <section class="phero" aria-labelledby="module-title">
+      <div class="wrap phero-in">
+        <div class="phero-copy">
+          <p class="kicker">Manufacturing</p>
+          <h1 id="module-title">From raw material to finished goods.</h1>
+          <p>Plan production, run work orders and know what each unit really cost.</p>
+          <div class="row"><a class="btn bright" href="#lifecycle" data-lc-start>Play the lifecycle</a><a class="btn ghost" href="ecosystem-3d.html#explore">See it in the 3D city</a></div>
+        </div>
+        <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Manufacturing</span><span>Sample data</span></div>
+          <div class="screen-body"><div class="screen-head"><h2>Production overview</h2><span>May 2026, all branches</span></div>
+          <dl class="kpis k3"><div><dt>Open work orders</dt><dd>7</dd></div><div><dt>Due this week</dt><dd>3</dd></div><div><dt>Finished this month</dt><dd>1,240 units</dd></div></dl>
+          <div class="screen-cols"><figure><figcaption>Work orders by stage</figcaption><ul class="bars"><li><div><span>Planned</span><strong>3</strong></div><i style="--fill:100.0%"></i></li><li><div><span>In progress</span><strong>3</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Inspection</span><strong>1</strong></div><i style="--fill:33.3%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Work order</th><th scope="col">Product</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">WO-0071</th><td>LED high bay</td><td><span class="state mid">In progress</span></td></tr><tr><th scope="row">WO-0070</th><td>Panel light</td><td><span class="state info">Inspection</span></td></tr><tr><th scope="row">WO-0069</th><td>Track light</td><td><span class="state ok">Completed</span></td></tr></tbody></table></div></div></div></div></div>
+      </div>
+    </section>
+    <section class="lc" id="lifecycle" aria-labelledby="lc-title">
+      <div class="wrap">
+        <div class="lc-head"><h2 id="lc-title">Watch one production run, start to finish.</h2><p>Press play, or pick any step. The figures change as the work moves through PROfix.</p></div>
+        <div class="lc-box" data-lc>
+          <div class="console lc-console">
+            <div class="console-top">
+              <button type="button" class="btn solid play" data-lc-play>Play lifecycle</button>
+              <ol class="rail" aria-label="Manufacturing lifecycle"><li><button type="button" data-step="0" aria-pressed="true"><span>Production plan</span></button></li><li><button type="button" data-step="1" aria-pressed="false"><span>Bill of materials</span></button></li><li><button type="button" data-step="2" aria-pressed="false"><span>Work order</span></button></li><li><button type="button" data-step="3" aria-pressed="false"><span>Subcontracting</span></button></li><li><button type="button" data-step="4" aria-pressed="false"><span>Quality inspection</span></button></li><li><button type="button" data-step="5" aria-pressed="false"><span>Finished goods</span></button></li></ol>
+            </div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-copy" aria-live="polite">
+              <p class="step-count" data-lc-count>Step 1 of 6</p>
+              <h3 data-lc-title>Production plan</h3>
+              <p data-lc-text>Demand for LED high bays is above stock, so the plan calls for 200 units this week.</p>
+              <div class="lc-progress" aria-hidden="true"><i data-lc-bar></i></div>
+            </div>
+            <div class="stage3d"><div class="screen lc-screen">
+              <div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / Manufacturing</span><span>Sample data</span></div>
+              <div class="screen-body">
+                <div class="doc-head"><strong data-lc-doc>PP-0019</strong><span class="state info" data-lc-status>Planned</span></div>
+                <dl class="doc-fields" data-lc-fields><div><dt>Product</dt><dd>LED high bay 150W</dd></div><div><dt>Quantity</dt><dd>200</dd></div><div><dt>Due</dt><dd>Thursday</dd></div></dl>
+                <dl class="kpis k4" data-lc-metrics><div><dt>Raw materials</dt><dd>1,600 parts</dd></div><div><dt>Work in progress</dt><dd>0</dd></div><div><dt>Finished goods</dt><dd>40</dd></div><div><dt>Cost a unit</dt><dd>AED 0</dd></div></dl>
+              </div>
+            </div></div>
+          </div>
+          <script type="application/json" data-lc-data>{"mk": ["Raw materials", "Work in progress", "Finished goods", "Cost a unit"], "steps": [{"t": "Production plan", "d": "Demand for LED high bays is above stock, so the plan calls for 200 units this week.", "doc": "PP-0019", "status": "Planned", "tone": "info", "fields": [["Product", "LED high bay 150W"], ["Quantity", "200"], ["Due", "Thursday"]], "m": ["1,600 parts", "0", "40", "AED 0"]}, {"t": "Bill of materials", "d": "Each high bay needs a housing, a driver and two diffusers. PROfix checks the parts are in stock.", "doc": "BOM-HB150", "status": "Available", "tone": "ok", "fields": [["Housing", "1 each"], ["LED driver", "1 each"], ["Diffuser", "2 each"]], "m": ["1,600 parts", "0", "40", "AED 0"]}, {"t": "Work order", "d": "The work order is released and the materials are issued to the production floor.", "doc": "WO-0071", "status": "In progress", "tone": "mid", "fields": [["Issued", "800 parts"], ["Line", "Assembly 2"], ["Shift", "Morning"]], "m": ["800 parts", "200 units", "40", "AED 0"]}, {"t": "Subcontracting", "d": "The housings go out for powder coating and come back against the same order.", "doc": "SC-0012", "status": "Returned", "tone": "ok", "fields": [["Subcontractor", "Coating partner"], ["Sent", "200 housings"], ["Charge", "AED 1,400"]], "m": ["800 parts", "200 units", "40", "AED 0"]}, {"t": "Quality inspection", "d": "A sample is inspected before release. It passes.", "doc": "QI-0058", "status": "Passed", "tone": "ok", "fields": [["Sample", "20 units"], ["Defects", "0"], ["Inspector", "QC team"]], "m": ["800 parts", "200 units", "40", "AED 0"]}, {"t": "Finished goods", "d": "The 200 high bays go into stock with their materials, labour and coating in the cost.", "doc": "WO-0071", "status": "Completed", "tone": "ok", "fields": [["Into", "Dubai Main"], ["Quantity", "200"], ["Cost a unit", "AED 142"]], "m": ["800 parts", "0", "240", "AED 142"]}]}</script>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">The manufacturing workflow.</h2>
+      <ol class="flowline"><li><h3>Plan production</h3><p>Turn demand and stock levels into a production plan.</p></li><li><h3>Make it</h3><p>Release work orders, issue materials and record output.</p></li><li><h3>Check and stock</h3><p>Inspect the goods and move finished stock into the warehouse at its real cost.</p></li></ol>
+    </section>
+    <section class="sec feats-sec" aria-labelledby="feat-title">
+      <div class="wrap"><h2 id="feat-title">What your team gets.</h2><ul class="feats"><li><h3>Bills of materials</h3><p>Define what each product is made of, and check parts before you start.</p></li><li><h3>Production plans</h3><p>Turn demand and stock into a plan of what to make and when.</p></li><li><h3>Work orders</h3><p>Release work, issue materials and record output on the floor.</p></li><li><h3>Subcontracting</h3><p>Send parts out for work such as coating and bring them back against the order.</p></li><li><h3>Quality inspections</h3><p>Inspect goods before they are released to stock.</p></li><li><h3>True unit cost</h3><p>Materials, operations and subcontract charges flow into the cost of each finished unit.</p></li></ul></div>
+    </section>
+    <section class="wrap sec" aria-labelledby="related-title">
+      <h2 id="related-title">Continue the workflow.</h2>
+      <ul class="related three"><li><a href="inventory.html"><strong>Inventory</strong><span>See what is on hand, what is reserved for orders and what is moving between warehouses.</span></a></li><li><a href="purchasing.html"><strong>Purchasing</strong><span>Follow requests, supplier orders and goods receipts in one workflow.</span></a></li><li><a href="finance.html"><strong>Finance</strong><span>Review customer balances, supplier bills and payments alongside the transactions that created them.</span></a></li></ul>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-in">
+        <div><h2 id="cta-title">See it with your own numbers.</h2><p>Try the working ERP with sample data, or follow an order through the 3D city.</p></div>
+        <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix</span></a>
+      <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
+      <nav aria-label="Modules"><h2>Modules</h2><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="crm.html">CRM</a><a href="hr.html">HR &amp; Payroll</a><a href="manufacturing.html">Manufacturing</a><a href="projects.html">Projects &amp; Contracting</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfix</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="https://bibin9.github.io/TradeERP/">Live ERP demo</a></nav>
+      <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
+    </div>
+  </footer>
+</body>
+</html>

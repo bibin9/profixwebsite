@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One platform, every department · PROfix ERP</title>
+  <meta name="description" content="Follow one customer order through a living 3D city and see how PROfix connects sales, inventory, finance and management.">
+  <meta name="theme-color" content="#111b32">
+  <link rel="icon" href="assets/profix.svg">
+  <link rel="preload" href="assets/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ecosystem-3d.css">
+  <script defer src="assets/ecosystem-3d.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="world" aria-hidden="true"><canvas></canvas></div>
+  <header class="bar">
+    <a class="logo" href="#top" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix</span></a>
+    <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Main navigation"><a href="#top" aria-current="page">Overview</a><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a href="operations.html#modules">All modules</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" data-stage="0">
+      <div class="hero-copy">
+        <h1>One Platform. Every Department. Complete Control.</h1>
+        <p>Explore how one customer order connects sales, inventory, finance and management.</p>
+        <div class="row"><button type="button" class="btn bright" data-play-from-start>Follow a customer order</button><a class="btn ghost" href="#explore">Explore the city</a></div>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title" class="sr">Follow a customer order</h2>
+      <div class="steps">
+        <article class="step" data-stage="1" data-step="0" id="step-1"><div class="step-card"><p class="step-count">Step 1 of 8</p><h3>Customer inquiry</h3><p>A customer asks for eight units. The enquiry is captured in the same workspace the sales team uses.</p></div></article>
+        <article class="step" data-stage="2" data-step="1" id="step-2"><div class="step-card"><p class="step-count">Step 2 of 8</p><h3>Quotation</h3><p>Sales prepares a quotation for AED 4,800 and checks what is available to promise.</p></div></article>
+        <article class="step" data-stage="3" data-step="2" id="step-3"><div class="step-card"><p class="step-count">Step 3 of 8</p><h3>Sales order</h3><p>The accepted quote becomes an order. Eight units are reserved for the customer.</p></div></article>
+        <article class="step" data-stage="4" data-step="3" id="step-4"><div class="step-card"><p class="step-count">Step 4 of 8</p><h3>Warehouse picking</h3><p>The warehouse receives the picking request and prepares the eight reserved units.</p></div></article>
+        <article class="step" data-stage="5" data-step="4" id="step-5"><div class="step-card"><p class="step-count">Step 5 of 8</p><h3>Delivery</h3><p>The order goes out from the branch. On-hand stock falls and the reservation clears.</p></div></article>
+        <article class="step" data-stage="6" data-step="5" id="step-6"><div class="step-card"><p class="step-count">Step 6 of 8</p><h3>Invoice</h3><p>Finance issues the AED 4,800 invoice. The customer’s receivable balance increases.</p></div></article>
+        <article class="step" data-stage="7" data-step="6" id="step-7"><div class="step-card"><p class="step-count">Step 7 of 8</p><h3>Payment</h3><p>The payment is recorded. Cash collections increase and the receivable clears.</p></div></article>
+        <article class="step" data-stage="8" data-step="7" id="step-8"><div class="step-card"><p class="step-count">Step 8 of 8</p><h3>Management dashboard</h3><p>The owner can see the completed order, remaining stock and collected payment in one view.</p></div></article>
+      </div>
+      <div class="console" id="console">
+        <div class="console-top">
+          <button type="button" class="btn solid play" data-play>Play lifecycle</button>
+          <ol class="rail" aria-label="Transaction lifecycle"><li><button type="button" data-go="0" aria-pressed="true"><span>Customer inquiry</span></button></li><li><button type="button" data-go="1" aria-pressed="false"><span>Quotation</span></button></li><li><button type="button" data-go="2" aria-pressed="false"><span>Sales order</span></button></li><li><button type="button" data-go="3" aria-pressed="false"><span>Warehouse picking</span></button></li><li><button type="button" data-go="4" aria-pressed="false"><span>Delivery</span></button></li><li><button type="button" data-go="5" aria-pressed="false"><span>Invoice</span></button></li><li><button type="button" data-go="6" aria-pressed="false"><span>Payment</span></button></li><li><button type="button" data-go="7" aria-pressed="false"><span>Management dashboard</span></button></li></ol>
+        </div>
+        <dl class="ledger" aria-live="polite">
+          <div><dt>On hand</dt><dd data-m="hand">300 units</dd></div><div><dt>Reserved</dt><dd data-m="res">0 units</dd></div><div><dt>Receivable</dt><dd data-m="rec">AED 0</dd></div><div><dt>Payment received</dt><dd data-m="pay">AED 0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="explore" id="explore" data-stage="9" aria-labelledby="explore-title">
+      <div class="pins"><button type="button" class="pin" data-dept="command">PROfix command center</button><button type="button" class="pin" data-dept="warehouse">Warehouse</button><button type="button" class="pin" data-dept="retail">Retail</button><button type="button" class="pin" data-dept="procurement">Procurement</button><button type="button" class="pin" data-dept="finance">Finance</button><button type="button" class="pin" data-dept="crm">CRM</button><button type="button" class="pin" data-dept="branches">Branches</button><button type="button" class="pin" data-dept="owner">Owner insights</button></div>
+      <aside class="deck" aria-label="Ecosystem controls">
+        <h2 id="explore-title">The PROfix connected business ecosystem</h2>
+        <label for="dept">Explore a department</label>
+        <select id="dept"><option value="command">PROfix command center</option><option value="warehouse">Warehouse</option><option value="retail">Retail</option><option value="procurement">Procurement</option><option value="finance">Finance</option><option value="crm">CRM</option><option value="branches">Branches</option><option value="owner">Owner insights</option></select>
+        <div aria-live="polite"><h3 id="dept-name">PROfix command center</h3><p id="dept-text">See orders, stock and finance together in the same operating view.</p><a id="dept-link" href="operations.html">View module</a></div>
+        <div class="only3d">
+          <label for="tod">Time of day</label>
+          <input id="tod" type="range" min="0" max="500" value="410" aria-valuetext="Dusk">
+          <div class="row cam" role="group" aria-label="Camera controls"><button type="button" class="btn quiet" data-turn="-1">Rotate left</button><button type="button" class="btn quiet" data-turn="1">Rotate right</button><button type="button" class="btn quiet" data-reset hidden>Reset view</button></div>
+          <p class="hint">Drag to rotate. Select a building to explore.</p>
+        </div>
+        <p class="no3d">3D is unavailable on this device. Use the department and workflow controls to explore.</p>
+      </aside>
+    </section>
+
+    <section class="product" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="product-head"><h2 id="product-title">A sale through every department.</h2><p>Each building in the city is a screen your team works in.</p></div>
+        <div class="tabs" role="tablist" aria-label="PROfix departments"><button type="button" role="tab" id="pt-0" aria-controls="pp-0" aria-selected="true" tabindex="0">Sales</button><button type="button" role="tab" id="pt-1" aria-controls="pp-1" aria-selected="false" tabindex="-1">Inventory</button><button type="button" role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1">Purchasing</button><button type="button" role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1">Finance</button><button type="button" role="tab" id="pt-4" aria-controls="pp-4" aria-selected="false" tabindex="-1">Management</button></div>
+        <div class="panel" role="tabpanel" id="pp-0" aria-labelledby="pt-0" tabindex="0">
+          <div class="panel-copy"><h3>From enquiry to order</h3><p>Capture the customer’s request, share a quote and reserve stock once the order is confirmed.</p><div class="row"><a class="btn solid" href="sales.html">View sales</a><button type="button" class="btn quiet" data-go="0">See this step in the city</button></div></div>
+          <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP</span><span>Sample data</span></div>
+            <div class="screen-body"><div class="screen-head"><h4>Sales overview</h4><span>May 2026, all branches</span></div>
+            <dl class="kpis"><div><dt>Quote value</dt><dd>AED 86,450</dd></div><div><dt>Open orders</dt><dd>24</dd></div><div><dt>Ready to ship</dt><dd>8</dd></div></dl>
+            <div class="screen-cols"><figure><figcaption>Open orders by stage</figcaption><ul class="bars"><li><div><span>Confirmed</span><strong>9</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Picking</span><strong>7</strong></div><i style="--fill:77.8%"></i></li><li><div><span>Ready to ship</span><strong>8</strong></div><i style="--fill:88.9%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Document</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">SO-1084</th><td>Sales order</td><td><span class="state ok">Ready to ship</span></td></tr><tr><th scope="row">SO-1083</th><td>Sales order</td><td><span class="state mid">Picking</span></td></tr><tr><th scope="row">QT-0318</th><td>Quotation</td><td><span class="state info">Sent</span></td></tr></tbody></table></div></div></div></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="pp-1" aria-labelledby="pt-1" tabindex="0" hidden>
+          <div class="panel-copy"><h3>From warehouse to delivery</h3><p>Send the picking request to the warehouse and follow stock as the branch dispatches the order.</p><div class="row"><a class="btn solid" href="inventory.html">View inventory</a><button type="button" class="btn quiet" data-go="3">See this step in the city</button></div></div>
+          <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP</span><span>Sample data</span></div>
+            <div class="screen-body"><div class="screen-head"><h4>Inventory overview</h4><span>May 2026, all branches</span></div>
+            <dl class="kpis"><div><dt>On hand</dt><dd>300 units</dd></div><div><dt>Reserved</dt><dd>60 units</dd></div><div><dt>Available</dt><dd>240 units</dd></div></dl>
+            <div class="screen-cols"><figure><figcaption>Available stock by warehouse</figcaption><ul class="bars"><li><div><span>Dubai Main</span><strong>160</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Abu Dhabi</span><strong>52</strong></div><i style="--fill:32.5%"></i></li><li><div><span>Sharjah</span><strong>28</strong></div><i style="--fill:17.5%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Movement</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">GRN-0216</th><td>Goods receipt</td><td><span class="state ok">Received</span></td></tr><tr><th scope="row">TRF-0062</th><td>Stock transfer</td><td><span class="state mid">In transit</span></td></tr><tr><th scope="row">DN-0528</th><td>Delivery</td><td><span class="state info">Dispatched</span></td></tr></tbody></table></div></div></div></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" tabindex="0" hidden>
+          <div class="panel-copy"><h3>See what’s ordered and what’s due</h3><p>Follow requests, supplier orders and goods receipts in one workflow.</p><div class="row"><a class="btn solid" href="purchasing.html">View purchasing</a></div></div>
+          <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP</span><span>Sample data</span></div>
+            <div class="screen-body"><div class="screen-head"><h4>Purchasing overview</h4><span>May 2026, all branches</span></div>
+            <dl class="kpis"><div><dt>Open purchase orders</dt><dd>18</dd></div><div><dt>Due this week</dt><dd>6</dd></div><div><dt>Awaiting receipt</dt><dd>12</dd></div></dl>
+            <div class="screen-cols"><figure><figcaption>Open purchase orders by status</figcaption><ul class="bars"><li><div><span>Awaiting receipt</span><strong>12</strong></div><i style="--fill:100.0%"></i></li><li><div><span>Part received</span><strong>4</strong></div><i style="--fill:33.3%"></i></li><li><div><span>Under review</span><strong>2</strong></div><i style="--fill:16.7%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Delivery</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">PO-0418</th><td>Dubai Main</td><td><span class="state mid">Awaiting receipt</span></td></tr><tr><th scope="row">PO-0417</th><td>Abu Dhabi</td><td><span class="state info">Part received</span></td></tr><tr><th scope="row">PO-0416</th><td>Sharjah</td><td><span class="state ok">Received</span></td></tr></tbody></table></div></div></div></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="pp-3" aria-labelledby="pt-3" tabindex="0" hidden>
+          <div class="panel-copy"><h3>From invoice to payment</h3><p>Issue the invoice and follow the balance until the customer’s payment is recorded.</p><div class="row"><a class="btn solid" href="finance.html">View finance</a><button type="button" class="btn quiet" data-go="5">See this step in the city</button></div></div>
+          <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP</span><span>Sample data</span></div>
+            <div class="screen-body"><div class="screen-head"><h4>Finance overview</h4><span>May 2026, all branches</span></div>
+            <dl class="kpis"><div><dt>Receivables</dt><dd>AED 62,480</dd></div><div><dt>Payables</dt><dd>AED 38,920</dd></div><div><dt>Collections this month</dt><dd>AED 44,200</dd></div></dl>
+            <div class="screen-cols"><figure><figcaption>Receivables by age (AED)</figcaption><ul class="bars"><li><div><span>Current</span><strong>38,200</strong></div><i style="--fill:100.0%"></i></li><li><div><span>1–30 days overdue</span><strong>17,600</strong></div><i style="--fill:46.1%"></i></li><li><div><span>31+ days overdue</span><strong>6,680</strong></div><i style="--fill:17.5%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Reference</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">INV-0938</th><td>Customer invoice</td><td><span class="state mid">Open</span></td></tr><tr><th scope="row">REC-0281</th><td>Customer receipt</td><td><span class="state ok">Recorded</span></td></tr><tr><th scope="row">BILL-0342</th><td>Supplier bill</td><td><span class="state info">Pending review</span></td></tr></tbody></table></div></div></div></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="pp-4" aria-labelledby="pt-4" tabindex="0" hidden>
+          <div class="panel-copy"><h3>From transaction to insight</h3><p>Review the order, available stock and cash collected in the same management view.</p><div class="row"><a class="btn solid" href="operations.html">View ERP overview</a><button type="button" class="btn quiet" data-go="7">See this step in the city</button></div></div>
+          <div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP</span><span>Sample data</span></div>
+            <div class="screen-body"><div class="screen-head"><h4>Operations overview</h4><span>May 2026, all branches</span></div>
+            <dl class="kpis"><div><dt>Net sales</dt><dd>AED 184,600</dd></div><div><dt>Open orders</dt><dd>24</dd></div><div><dt>Low-stock items</dt><dd>8</dd></div></dl>
+            <div class="screen-cols"><figure><figcaption>Sales by week (AED)</figcaption><ul class="bars"><li><div><span>1–7 May</span><strong>32,400</strong></div><i style="--fill:51.3%"></i></li><li><div><span>8–14 May</span><strong>41,200</strong></div><i style="--fill:65.2%"></i></li><li><div><span>15–21 May</span><strong>47,800</strong></div><i style="--fill:75.6%"></i></li><li><div><span>22–31 May</span><strong>63,200</strong></div><i style="--fill:100.0%"></i></li></ul></figure><div><table><thead><tr><th scope="col">Order</th><th scope="col">Branch</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">SO-1084</th><td>Dubai Main</td><td><span class="state ok">Ready to ship</span></td></tr><tr><th scope="row">SO-1083</th><td>Abu Dhabi</td><td><span class="state mid">Picking</span></td></tr><tr><th scope="row">SO-1082</th><td>Dubai Main</td><td><span class="state info">Dispatched</span></td></tr></tbody></table></div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="why-head"><h2 id="why-title">What makes PROfix different.</h2><p>Nine reasons UAE businesses choose PROfix over a generic ERP.</p></div>
+        <ul class="why-grid"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><h3>AI that does the typing</h3><p>Snap a supplier bill, delivery note or Emirates ID and PROfix turns it into a draft. Ask for “a quote for Corniche at last month’s prices”, or ask questions about the business in plain words.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg><h3>See problems before they happen</h3><p>A 13-week cash forecast, a demand forecast that says what to reorder before it runs out, and checks that catch duplicate bills and unusual entries.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><h3>Made for the UAE</h3><p>VAT 201 and corporate tax, post-dated cheques, Emirates ID and visa expiry alerts, and WPS payroll with end-of-service gratuity.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/><path d="M11 13L21 3"/></svg><h3>E-invoicing on Peppol</h3><p>Tax invoices go out in PINT AE through your accredited service provider, and you can follow each one until it is reported to the FTA.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>WhatsApp, built in</h3><p>Send invoices, quotations, statements and payment reminders on WhatsApp in English or Arabic, and see when they are delivered and read.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10M8 3v2c0 5-3 8-5 9"/><path d="M5 9c1 3 4 5 7 6"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><h3>Arabic and English</h3><p>Switch the whole screen to Arabic, laid out right to left, with one click.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><h3>Only the screens you use</h3><p>Pick trading, retail, services, manufacturing or contracting. PROfix hides the rest, and opens every screen from just four menus.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><h3>Leave Tally behind</h3><p>Import items, opening stock, customers, suppliers, staff and balances from Tally or Excel. Every row is checked before anything is saved.</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>Grows with you</h3><p>Start with five users. Add approvals, payroll and the CRM pipeline, then group companies, a workflow builder, the API and a WooCommerce shop.</p></li></ul>
+      </div>
+    </section>
+    <section class="allmods" aria-labelledby="mods-title">
+      <div class="wrap"><h2 id="mods-title">Every department, one system.</h2>
+      <ul class="modlinks"><li><a href="sales.html">Sales</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="purchasing.html">Purchasing</a></li><li><a href="finance.html">Finance</a></li><li><a href="crm.html">CRM</a></li><li><a href="hr.html">HR &amp; Payroll</a></li><li><a href="manufacturing.html">Manufacturing</a></li><li><a href="projects.html">Projects &amp; Contracting</a></li></ul></div>
+    </section>
+    <section class="close" id="close" data-stage="10" aria-labelledby="close-title">
+      <div class="close-copy"><h2 id="close-title">Follow an order through PROfix.</h2><p>Walk through a sample sale, from quotation to invoice.</p>
+      <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="operations.html">View ERP overview</a><a class="btn ghost" href="#explore">Return to the ecosystem</a></div></div>
+    </section>
+  </main>
+</body>
+</html>
