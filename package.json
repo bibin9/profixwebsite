@@ -1,0 +1,15 @@
+{
+  "name": "profix-website",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=assets/ecosystem-3d.js",
+    "build:pages": "python3 tools/build.py .",
+    "serve": "python3 -m http.server 4188 --bind 127.0.0.1",
+    "test": "node tests/ptest.mjs && node tests/test.mjs - desktop && node tests/test.mjs - phone && node tests/test.mjs - \"reduced motion\" && node tests/test.mjs - \"no 3D\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "playwright": "^1.66.1"
+  }
+}
