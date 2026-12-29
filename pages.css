@@ -97,3 +97,47 @@ dialog::backdrop{background:#0a192cc4}
 @media(max-width:1180px){.feats.five{grid-template-columns:repeat(3,1fr)}.related.mods{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1000px){.phero-in,.lc-body{grid-template-columns:1fr}.feats,.related.three,.eds{grid-template-columns:1fr 1fr}.foot-in{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:720px){body.page{padding-top:64px}.flowline,.feats,.feats.five,.related,.related.three,.related.mods,.flow-panel,.eds,.lc-head,.doc-fields{grid-template-columns:1fr}.doc-fields{gap:8px}.flowline li:not(:last-child)::after{display:none}.kpis.k4{grid-template-columns:1fr 1fr}.kpis.k4 div:nth-child(3){border-left:0}.kpis.k4 div:nth-child(n+3){border-top:1px solid #33446a}.cta-in{display:grid}.lc-copy p:not(.step-count){min-height:0}.lc-console{padding:12px}}
+
+/* ---------- mobile and touch ---------- */
+.foot nav a{padding:6px 0}
+.related a,.flow-tabs button{touch-action:manipulation}
+@media(hover:none){.related a:hover{background:transparent;border-color:var(--line)}}
+@media(max-width:720px){
+ .foot nav a{padding:11px 0}
+ .foot nav{gap:0}
+ .lc{padding-top:48px}
+ .lc-head{margin-bottom:20px}
+ .lc-console{display:flex;align-items:center;gap:12px;padding:10px 12px}
+ .lc-console .console-top{display:flex;flex:1;gap:12px;min-width:0}
+ .lc-console .rail{grid-column:auto;grid-row:auto}
+ .lc-body{padding:18px 16px 4px;gap:6px}
+ .lc-copy h3{font-size:1.6rem;margin:2px 0 6px}
+ .lc-copy p:not(.step-count){font-size:1rem;line-height:1.5}
+ .lc-progress{margin-top:12px}
+ .lc .stage3d{padding:0 0 22px}
+ .lc .screen{--rx:3deg;--ry:-4deg}
+ .lc .screen-body{padding:14px}
+ .doc-head{padding-bottom:10px}.doc-head strong{font-size:1.2rem}
+ .doc-fields{gap:0;margin:8px 0 10px}
+ .doc-fields div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+ .doc-fields dd{text-align:right}
+ .lc .kpis div{padding:10px 12px}
+}
+/* landscape phones and small tablets: copy and screen side by side */
+@media(orientation:landscape) and (max-height:520px){
+ body.page{padding-top:64px}
+ .phero-in{padding:28px 0 20px}
+ .phero .stage3d{max-width:640px}
+ .phero h1{font-size:clamp(1.9rem,8vh,2.6rem)}
+ .phero-copy{gap:12px}
+ .lc-body{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:18px 20px;gap:20px}
+ .lc-copy h3{font-size:1.5rem}.lc-copy p:not(.step-count){min-height:0;font-size:.98rem}
+ .lc .stage3d{padding:0 0 20px}
+ .lc-console{display:flex;align-items:center;gap:12px;padding:8px 14px}
+ .lc-console .console-top{display:flex;flex:1;gap:12px;min-width:0}
+ .doc-fields{grid-template-columns:1fr;gap:0;margin:8px 0 10px}
+ .doc-fields div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+ .doc-fields dd{text-align:right}
+}
+@media(max-width:380px){.screen-bar{font-size:.78rem;padding:10px 12px}}
+@media(pointer:coarse){.foot nav a{padding:11px 0}.foot nav{gap:0}}
