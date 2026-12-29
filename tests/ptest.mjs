@@ -4,7 +4,7 @@ const B='http://127.0.0.1:4188/'; const mods=['sales','inventory','purchasing','
 const b=await chromium.launch({executablePath:process.env.PW_CHROME||undefined,});
 const seen=new Set(); const linkOk={};
 for (const [name,opt] of [['desktop',{viewport:{width:1366,height:820}}],['phone',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['reduced motion',{viewport:{width:1280,height:800},reducedMotion:'reduce'}]]) {
-  const c=await b.newContext(opt); const t=m=>`[${name}] ${m}`;
+  if(process.argv[2]&&process.argv[2]!==name&&process.argv[2]!=='links') continue; if(process.argv[2]==='links') break; const c=await b.newContext(opt); const t=m=>`[${name}] ${m}`;
   for (const f of [...mods.map(x=>x+'.html'),'operations.html']) {
     const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text())); p.on('response',r=>r.status()>399&&errs.push(r.status()+' '+r.url()));
     await p.goto(B+f); await p.waitForTimeout(300);
@@ -21,8 +21,8 @@ for (const [name,opt] of [['desktop',{viewport:{width:1366,height:820}}],['phone
       await p.click('[data-lc-play]'); const at=(await read()).pr.join(); ok((await read()).play==='Play lifecycle',t(`${f} pause`)); await p.waitForTimeout(5000); ok((await read()).pr.join()===at,t(`${f} stays paused`));
       if (f==='sales.html'&&name==='desktop') { await p.click('[data-lc-play]'); await p.waitForFunction(()=>document.querySelector('[data-lc-play]').textContent==='Play again',null,{timeout:40000}).catch(()=>{}); r=await read(); ok(r.pr.join()==='5'&&r.play==='Play again',t('sales play runs to the last step and stops')); }
       // fresh load: hero button scrolls and plays
-      const q=await c.newPage(); await q.goto(B+f); await q.click('[data-lc-start]'); await q.waitForTimeout(1200); const s2=await q.evaluate(()=>[document.querySelector('[data-lc-play]').textContent,Math.round(document.querySelector('#lifecycle').getBoundingClientRect().top)]);
-      ok(s2[0]==='Pause'&&Math.abs(s2[1])<80,t(`${f} hero "Play the lifecycle" scrolls to it and plays ${s2}`)); await q.close();
+      const q=await c.newPage(); await q.goto(B+f); await q.click('[data-lc-start]'); await q.waitForTimeout(1200); const s2=await q.evaluate(()=>[document.querySelector('[data-lc-play]').textContent,Math.round(document.querySelector('[data-lc]').getBoundingClientRect().top-document.querySelector('.bar').offsetHeight)]);
+      ok(s2[0]==='Pause'&&s2[1]>=0&&s2[1]<40,t(`${f} hero "Play the lifecycle" brings the player just under the header and plays ${s2}`)); await q.close();
       if (name==='desktop'&&f==='crm.html'){ const q2=await c.newPage(); await q2.goto(B+f); await q2.waitForTimeout(500); ok(await q2.textContent('[data-lc-play]')==='Play lifecycle',t('does not auto-play before it is seen')); await q2.evaluate(()=>document.querySelector('[data-lc]').scrollIntoView({block:'center'})); await q2.waitForTimeout(800); ok(await q2.textContent('[data-lc-play]')==='Pause',t('auto-plays once when scrolled into view')); await q2.evaluate(()=>scrollTo(0,document.body.scrollHeight)); await q2.waitForTimeout(500); ok(await q2.textContent('[data-lc-play]')!=='Pause',t('stops when scrolled away')); await q2.close(); }
     } else {
       await p.locator('#tab-2').click(); ok(await p.isVisible('#panel-2')&&!(await p.isVisible('#panel-0')),t('overview team tabs')); await p.keyboard.press('End'); ok(await p.isVisible('#panel-3'),t('tab keys'));
@@ -36,6 +36,7 @@ for (const [name,opt] of [['desktop',{viewport:{width:1366,height:820}}],['phone
   }
   await c.close();
 }
+if(!process.argv[2]||process.argv[2]==='links'){ if(process.argv[2]==='links'){ const c0=await b.newContext(); for(const f of [...mods.map(x=>x+'.html'),'operations.html','ecosystem-3d.html?flat']){ const p0=await c0.newPage(); await p0.goto(B+f); for (const l of await p0.$$eval('a[href]',a=>a.map(x=>x.href))) { const u=l.split('#')[0]; if(u.startsWith(B)&&linkOk[u]===undefined) linkOk[u]=(await c0.request.get(u)).ok(); if(l.startsWith(B)&&l.includes('#')) seen.add(l);} await p0.close(); } }
 // every #anchor link lands on an element that exists
 const c=await b.newContext(); const p=await c.newPage(); let missing=[];
 for (const l of seen){ await p.goto(l); const id=new URL(l).hash.slice(1); if(!(await p.$('#'+id))) missing.push(l); }
@@ -44,4 +45,5 @@ const dead=Object.entries(linkOk).filter(([,v])=>!v).map(([k])=>k); ok(!dead.len
 // home page additions
 await p.goto(B+'ecosystem-3d.html?flat'); ok(await p.locator('#why .why-grid li').count()===9&&await p.locator('.modlinks a').count()===8,'home: unique features and module links added');
 ok(await p.locator('#nav a').count()===7,'home: nav keeps all links and adds All modules');
+}
 console.log(`${n-bad}/${n} passed`); await b.close();

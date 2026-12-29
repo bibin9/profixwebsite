@@ -5,7 +5,8 @@
     "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=assets/ecosystem-3d.js",
     "build:pages": "python3 tools/build.py .",
     "serve": "python3 -m http.server 4188 --bind 127.0.0.1",
-    "test": "node tests/ptest.mjs && node tests/test.mjs - desktop && node tests/test.mjs - phone && node tests/test.mjs - \"reduced motion\" && node tests/test.mjs - \"no 3D\""
+    "test": "node tests/ptest.mjs desktop && node tests/ptest.mjs phone && node tests/ptest.mjs \"reduced motion\" && node tests/ptest.mjs links && node tests/test.mjs - desktop && node tests/test.mjs - phone && node tests/test.mjs - \"reduced motion\" && node tests/test.mjs - \"no 3D\"",
+    "audit:mobile": "node tests/audit.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

@@ -16,6 +16,7 @@ const bar = $('.bar'), menu = $('.menu'), nav = $('#nav');
 const setMenu = o => { menu.setAttribute('aria-expanded', o); nav.classList.toggle('open', o); };
 menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
 nav.onclick = e => { if (e.target.closest('a')) setMenu(false); };
+document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.bar')) setMenu(false); });
 bar.onkeydown = e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } };
 
 // ---------- order lifecycle ----------
@@ -31,7 +32,7 @@ function showStep(i) {
   for (const k in m) if (m[k] !== shown[k]) { shown[k] = m[k]; const el = $(`[data-m=${k}]`); el.textContent = fmt(k, m[k]); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
   if (playing) queue(); else label();
 }
-const label = () => { play.textContent = playing ? 'Pause' : step === 7 ? 'Play again' : 'Play lifecycle'; $('.ledger').setAttribute('aria-live', playing ? 'off' : 'polite'); };
+const label = () => { play.textContent = playing ? 'Pause' : step === 7 ? 'Play again' : 'Play lifecycle'; play.dataset.state = playing ? 'pause' : step === 7 ? 'again' : 'play'; play.setAttribute('aria-label', play.textContent); $('.ledger').setAttribute('aria-live', playing ? 'off' : 'polite'); };
 const stop = () => { playing = false; clearTimeout(timer); label(); };
 const queue = () => { clearTimeout(timer); label(); timer = setTimeout(() => { if (!playing) return; if (step === 7) stop(); else goStep(step + 1); }, step === 4 ? 7600 : 4600); };
 const start = from => { playing = true; label(); if (from !== step || !inStep()) goStep(from); queue(); };
@@ -119,7 +120,7 @@ function init() {
   explore.addEventListener('pointerup', up); explore.addEventListener('pointercancel', up);
 
   let last = performance.now(), T = 0, slow = 0, frames = 0, intro = still.matches ? 1 : 0, dead = false;
-  const productEl = $('#product');
+  const productEl = $('#product'), coverEnd = $('.allmods'); let lastDraw = 0;
   function draw(dt) {
     if (still.matches) T = 1.35; else T += dt;
     const target = stageAt(scrollY); if (stage === null || still.matches) stage = target; stage += (target - stage) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(target - stage) < .0004) stage = target;
@@ -135,8 +136,9 @@ function init() {
   }
   function loop(now) {
     if (dead) return; requestAnimationFrame(loop); const raw = (now - last) / 1000; last = now; if (document.hidden) return;
-    const r = productEl.getBoundingClientRect(); if (r.top <= 0 && r.bottom >= innerHeight) return;
-    draw(Math.min(raw, .05));
+    const r = productEl.getBoundingClientRect(), r2 = (coverEnd || productEl).getBoundingClientRect(); if (r.top <= 0 && r2.bottom >= innerHeight) return;
+    if (mobile && now - lastDraw < 30) return; const dt = Math.min((now - lastDraw) / 1000, .05); lastDraw = now;
+    draw(dt);
     // step quality down on slower machines
     if (++frames > 20) { slow = slow * .9 + Math.min(raw, .25) * .1; if (slow > .03 && frames > 50) { frames = 21; slow = 0; if (dpr > 1) { dpr = Math.max(1, dpr - .35); size(); } else if (bloom?.enabled) bloom.enabled = false; } }
   }

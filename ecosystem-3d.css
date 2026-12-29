@@ -165,3 +165,53 @@ tbody th,tbody td{border-top:1px solid var(--line);padding:9px 6px 9px 0}
 .why :focus-visible{outline-color:var(--teal);box-shadow:none}
 @media(max-width:1000px){.why-grid{grid-template-columns:1fr 1fr}.why-grid li:not(:nth-child(3n+1)){padding-left:0;border-left:0}.why-grid li:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}}
 @media(max-width:720px){.why-head{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.why-grid li:nth-child(even){padding-left:0;border-left:0}.why-grid li{padding:24px 0}}
+
+/* ---------- mobile and touch ---------- */
+a,button,select,input,label{touch-action:manipulation}
+.logo{min-height:44px}
+.deck a{padding:10px 0;margin:0}
+.deck input{height:44px}
+.play{position:relative}
+@media(hover:none){.modlinks a:hover{background:transparent;color:inherit;border-color:#ffffff59}.rail button:hover{color:#c3cee2}}
+/* phones: step dots get their own full-width row, Play becomes a round icon button */
+@media(max-width:720px){
+ .play{width:48px;height:48px;min-width:0;padding:0;border-radius:50%;font-size:0;flex:none}
+ .play::before{content:"";width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--navy);margin-left:4px}
+ .play[data-state=pause]::before{width:14px;height:18px;border-width:0 5px;border-color:var(--navy);margin-left:0}
+ .play[data-state=again]::before{width:16px;height:16px;border:3px solid var(--navy);border-right-color:transparent;border-radius:50%;margin-left:0}
+ .console{grid-template-columns:auto 1fr;gap:10px 14px;padding:10px 12px 12px}
+ .console-top{display:contents}
+ .console .rail{grid-column:1/-1;grid-row:1}
+ .console .play{grid-column:1;grid-row:2}
+ .ledger{grid-column:2;grid-row:2;gap:4px 14px}
+ .ledger dt{font-size:.75rem}
+ .rail button{min-height:44px}
+ .step{padding-bottom:calc(var(--ch,150px) + 46px)}
+}
+/* landscape phones: one compact row, so the city and the text both stay visible */
+@media(orientation:landscape) and (max-height:520px){
+ .hero-copy{padding:76px 0 calc(var(--ch,70px) + 24px);gap:12px;max-width:min(560px,60vw)}
+ .hero h1{font-size:clamp(1.9rem,8.5vh,2.8rem)}
+ .hero p{font-size:1rem}
+ .console{display:flex;align-items:center;gap:16px;padding:8px 14px;margin-inline:12px;translate:0 -8px}
+ .console-top{display:flex;flex:1;gap:12px;min-width:0}
+ .play{width:44px;height:44px;min-width:0;padding:0;border-radius:50%;font-size:0;flex:none}
+ .play::before{content:"";width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--navy);margin-left:3px}
+ .play[data-state=pause]::before{width:12px;height:16px;border-width:0 4px;border-color:var(--navy);margin-left:0}
+ .play[data-state=again]::before{width:14px;height:14px;border:3px solid var(--navy);border-right-color:transparent;border-radius:50%;margin-left:0}
+ .rail button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .rail button{min-height:44px;justify-content:center}.rail button::before{margin:0}.rail li:not(:first-child) button::after{top:21px}
+ .ledger{display:flex;gap:16px}.ledger div{display:block}.ledger dt{font-size:.72rem}.ledger dd{font-size:.9rem}
+ .step{padding:72px var(--edge) calc(var(--ch,70px) + 30px);align-items:flex-end}
+ .step-card{width:min(400px,48vw);padding:16px 20px}.step-card h3{font-size:1.5rem;margin:2px 0 6px}.step-card p:last-child{font-size:.95rem;line-height:1.45}
+ .explore{height:auto;min-height:0;padding:80px 0 40px}.explore::before{display:none}.deck{position:relative;top:0;width:min(330px,42vw);padding:16px;gap:6px}.deck h2{font-size:1.15rem}
+ .close{min-height:100svh;padding-top:80px}
+}
+@media(max-width:720px){
+ .console{grid-template-columns:auto minmax(0,1fr)}
+ .console .rail{min-width:0}
+ .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+ .ledger div{display:block;min-width:0}
+ .ledger dd{font-size:.95rem;overflow:hidden;text-overflow:ellipsis}
+}
+@media(orientation:landscape) and (max-height:520px){.ledger dt{font-size:.75rem}}

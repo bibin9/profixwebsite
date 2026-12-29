@@ -5,6 +5,7 @@ if (menu && nav) {
   const set = o => { menu.setAttribute('aria-expanded', String(o)); nav.classList.toggle('open', o); };
   menu.addEventListener('click', () => set(menu.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.bar')) set(false); });
   $('.bar').addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
 }
 $$('[role=tablist]').forEach(list => {
@@ -51,7 +52,7 @@ if (box) {
     s.m.forEach((v, n) => { if (cells[n].textContent !== v) { cells[n].textContent = v; cells[n].classList.remove('hit'); void cells[n].offsetWidth; cells[n].classList.add('hit'); } });
     label(); if (playing) queue();
   }
-  const label = () => { play.textContent = playing ? 'Pause' : cur === steps.length - 1 ? 'Play again' : 'Play lifecycle'; };
+  const label = () => { play.textContent = playing ? 'Pause' : cur === steps.length - 1 ? 'Play again' : 'Play lifecycle'; play.dataset.state = playing ? 'pause' : cur === steps.length - 1 ? 'again' : 'play'; play.setAttribute('aria-label', play.textContent); };
   const runBar = () => { bar.classList.remove('run'); void bar.offsetWidth; if (playing && !still.matches) { bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run'); } };
   const queue = () => { clearTimeout(timer); runBar(); timer = setTimeout(() => { if (!playing) return; if (cur === steps.length - 1) stop(); else show(cur + 1); }, DUR); };
   const stop = () => { playing = false; clearTimeout(timer); bar.classList.remove('run'); label(); };
@@ -62,5 +63,11 @@ if (box) {
   document.addEventListener('visibilitychange', () => document.hidden && playing && stop());
   // start once by itself the first time it comes into view, and stop when it leaves
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen && !still.matches) { seen = true; start(); } else if (!e.isIntersecting && playing) stop(); }, { threshold: .45 }).observe(box);
-  $$('[data-lc-start]').forEach(a => a.addEventListener('click', () => { seen = true; setTimeout(start, still.matches ? 0 : 500); }));
+  $$('[data-lc-start]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); seen = true;
+    const y = box.getBoundingClientRect().top + scrollY - ($('.bar')?.offsetHeight || 64) - 12;
+    scrollTo({ top: y, behavior: still.matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#lifecycle');
+    setTimeout(start, still.matches ? 0 : 500);
+  }));
+  label();
 }
