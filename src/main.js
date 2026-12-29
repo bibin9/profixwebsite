@@ -43,7 +43,7 @@ $$('[data-go]').forEach(b => b.onclick = () => { stop(); goStep(+b.dataset.go); 
 for (const ev of ['wheel', 'touchmove']) addEventListener(ev, () => playing && stop(), { passive: true });
 addEventListener('keydown', e => { if (playing && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) stop(); });
 document.addEventListener('visibilitychange', () => document.hidden && playing && stop());
-const track = () => { const c = innerHeight / 2, i = steps.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= c && r.bottom > c; }); if (i >= 0 && i !== step) showStep(i); };
+const track = () => { const c = small.matches && innerHeight > innerWidth ? innerHeight * .25 : innerHeight / 2, i = steps.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= c && r.bottom > c; }); if (i >= 0 && i !== step) showStep(i); };
 addEventListener('scroll', track, { passive: true }); addEventListener('resize', track); showStep(0); track();
 
 // ---------- explore ----------
@@ -106,7 +106,10 @@ function init() {
     const d = A.d + (B.d - A.d) * f, mine = +tod.value / 100; const day = d + (mine - SHOTS[9].d) * ex; world.setDay(day); world.refreshEnv(gl, day);
     // leave room for the copy: city sits right of it on wide screens, above or below it on narrow ones
     const close = clamp(s - 9, 0, 1); let ox, oy;
-    if (asp < .8) { ox = 0; oy = s < 1 ? -.17 * (1 - s) + .17 * s : .17 + (.2 - .17) * ex - .1 * close; } else { ox = -.17 * (1 - close) - .1 * close; oy = close * .1 + .03 * clamp(s, 0, 1) - .06 * (1 - clamp(s, 0, 1)); ox -= .06 * (1 - clamp(s, 0, 1)); }
+    if (asp < .8 && small.matches) { // phones: step card pinned at the top, figures at the bottom, city in between
+      ox = 0; const base = s < 1 ? -.17 * (1 - s) - .07 * s : -.07, w = clamp(s - 8, 0, 1) * (1 - close);
+      oy = base * (1 - w) * (1 - close) + .2 * w + .07 * close;
+    } else if (asp < .8) { ox = 0; oy = s < 1 ? -.17 * (1 - s) + .17 * s : .17 + (.2 - .17) * ex - .1 * close; } else { ox = -.17 * (1 - close) - .1 * close; oy = close * .1 + .03 * clamp(s, 0, 1) - .06 * (1 - clamp(s, 0, 1)); ox -= .06 * (1 - clamp(s, 0, 1)); }
     cam.aspect = asp; cam.setViewOffset(W, H, W * ox, H * oy, W, H);
   };
   const updatePins = on => { pins.classList.toggle('on', on); if (!on) return; const dk = $('.deck').getBoundingClientRect(); pin.forEach(p => { const d = DEPTS[p.dataset.dept]; pr.set(d.at[0], d.h + .8, d.at[1]).project(cam); const x = (pr.x + 1) / 2 * W, y = (1 - pr.y) / 2 * H, w = p.offsetWidth / 2; const out = pr.z > 1 || x - w < 4 || x + w > W - 4 || y < 110 || y > innerHeight - 10 || (x - w < dk.right + 8 && x + w > dk.left && y > dk.top && y - 50 < dk.bottom); p.style.visibility = out ? 'hidden' : ''; p.style.transform = `translate(${x - w}px,${y - 50}px)`; }); };
