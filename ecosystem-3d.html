@@ -58,12 +58,12 @@
         <label for="dept">Explore a department</label>
         <select id="dept"><option value="command">PROfix command center</option><option value="warehouse">Warehouse</option><option value="retail">Retail</option><option value="procurement">Procurement</option><option value="finance">Finance</option><option value="crm">CRM</option><option value="branches">Branches</option><option value="owner">Owner insights</option></select>
         <div aria-live="polite"><h3 id="dept-name">PROfix command center</h3><p id="dept-text">See orders, stock and finance together in the same operating view.</p><a id="dept-link" href="operations.html">View module</a></div>
-        <div class="only3d">
+        <details class="only3d more" open><summary>More controls</summary><div class="more-body">
           <label for="tod">Time of day</label>
           <input id="tod" type="range" min="0" max="500" value="410" aria-valuetext="Dusk">
           <div class="row cam" role="group" aria-label="Camera controls"><button type="button" class="btn quiet" data-turn="-1">Rotate left</button><button type="button" class="btn quiet" data-turn="1">Rotate right</button><button type="button" class="btn quiet" data-reset hidden>Reset view</button></div>
-          <p class="hint">Drag to rotate. Select a building to explore.</p>
-        </div>
+          <p class="hint"><span class="hint-mouse">Drag to rotate. Select a building to explore.</span><span class="hint-touch">Swipe sideways to turn the city. Tap a building to explore it.</span></p>
+        </div></details>
         <p class="no3d">3D is unavailable on this device. Use the department and workflow controls to explore.</p>
       </aside>
     </section>
