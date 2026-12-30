@@ -84,7 +84,7 @@ function init() {
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = .92;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 900);
   const world = buildWorld(scene, { mirror: mobile ? 512 : 1024, shadow: mobile ? 1024 : 2048 });
-  document.fonts?.load('700 20px Jakarta').then(world.redrawPhone);
+  document.fonts?.load('700 20px Brand').then(world.redrawPhone);
   let dpr = Math.min(devicePixelRatio, mobile ? 1.5 : 1.75), composer, bloom, W, H;
   if (!mobile) {
     composer = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));

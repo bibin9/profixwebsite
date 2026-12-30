@@ -156,3 +156,34 @@ dialog::backdrop{background:#0a192cc4}
 @media(max-width:1000px){.foot-in{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.contact-cards{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr}}
 @media(hover:none){.contact-cards a:hover{background:transparent;border-color:var(--line)}}
+
+/* ================= Logo-matched theme (see ecosystem-3d.css) ================= */
+body.page{background:#fff}
+.kicker{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:8px;border-radius:2px;background:var(--aqua)}
+.phero{background:var(--mist);color:var(--navy)}
+.phero-copy>p:not(.kicker){color:var(--body)}
+.phero :focus-visible,.cta :focus-visible,.lc-console :focus-visible{outline-color:var(--navy)}
+.lc-box{box-shadow:0 1px 0 var(--line),0 24px 50px -30px #111b3266;border:1px solid var(--line)}
+.lc-progress i{background:var(--navy)}
+.lc .kpis dd.hit{animation:hit3 .9s ease-out}
+@keyframes hit3{0%{color:var(--sand-ink);background:var(--sand);box-shadow:0 0 0 8px var(--sand);border-radius:4px}100%{box-shadow:0 0 0 8px transparent}}
+.flowline li::before{background:var(--navy);color:var(--mist)}
+.flowline li:not(:last-child)::after{background:var(--aqua)}
+.feats li{border:1px solid var(--line);box-shadow:none}
+.related a:hover,.contact-cards a:hover{border-color:var(--navy);background:var(--mist)}
+.related strong::after{border-color:var(--navy)}
+.related em,.contact-cards em{color:var(--teal)}
+.eds>li{border:1px solid var(--line)}.eds>li.pick{border:2px solid var(--navy)}
+.eds ul li::before{border-color:var(--navy)}
+.flow{border:1px solid var(--line);box-shadow:none}
+.flow-tabs button[aria-selected=true]{background:var(--navy);color:var(--mist)}
+.flow-panel li::before{color:var(--navy)}
+.weekbars i{background:var(--navy)}
+.cta{background:var(--aqua);color:var(--navy)}
+.cta p{color:#1f3a4a}
+.foot{background:var(--navy);color:#c9d3e3}
+.foot nav h2{color:var(--aqua)}
+.foot-note{border-top-color:#26365c}
+.foot :focus-visible{outline-color:var(--mist);box-shadow:none}
+.state{background:#e4ebf6;color:#1f3a63}.state.ok{background:#d4f3f3;color:#0c3a3d}.state.mid{background:#fdecc8;color:#5b3d00}
