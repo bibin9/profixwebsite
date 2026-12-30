@@ -37,7 +37,7 @@ const only=process.argv[3]; for (const [name,opt,q] of [['desktop',{viewport:{wi
   // tabs
   await p.locator('.tabs').scrollIntoViewIfNeeded(); for(let i=0;i<5;i++){ await p.click('#pt-'+i); } ok(await p.isVisible('#pp-4')&&!(await p.isVisible('#pp-0')),t('product tabs')); await p.keyboard.press('Home'); ok(await p.isVisible('#pp-0'),t('tab keyboard')); await p.click('#pt-3'); await p.click('#pp-3 [data-go]'); await p.waitForFunction(()=>document.querySelector('.rail [aria-pressed=true]').dataset.go==='5'&&Math.abs(document.querySelector('#step-6').getBoundingClientRect().top)<5,null,{timeout:12000}).catch(()=>{}); ok(await cur(p)===5,t('"See this step" jumps to Invoice'));
   if(name==='phone'){ await p.click('.menu'); ok(await p.isVisible('#nav'),t('menu opens')); await p.keyboard.press('Escape'); ok(!(await p.isVisible('#nav')),t('Escape closes menu')); }
-  const links=await p.$$eval('a[href]',a=>[...new Set(a.map(x=>x.href))]); let dead=[]; for(const l of links){const r=await c.request.get(l); if(!r.ok())dead.push(l)} ok(!dead.length,t(`${links.length} links resolve ${dead}`)); ok(!errs.length,t('no page errors '+errs.join('|')));
+  const links=await p.$$eval('a[href]',a=>[...new Set(a.map(x=>x.href).filter(h=>h.startsWith('http')))]); ok(await p.$$eval('a[href^="tel:"],a[href^="mailto:"]',a=>a.length)===3,t('contact links: two phone numbers and the email')); let dead=[]; for(const l of links){const r=await c.request.get(l); if(!r.ok())dead.push(l)} ok(!dead.length,t(`${links.length} links resolve ${dead}`)); ok(!errs.length,t('no page errors '+errs.join('|')));
   await c.close();
 }
 console.log(`${n-bad}/${n} passed`); await b.close();

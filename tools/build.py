@@ -45,6 +45,7 @@ def page(file, title, desc, body):
       <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix</span></a>
       <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
       <nav aria-label="Modules"><h2>Modules</h2>{mods}</nav>
+      <nav aria-label="Contact"><h2>Contact {esc(CONTACT['company'])}</h2>{"".join(f'<a href="tel:{t}">{esc(n)}: {esc(v)}</a>' for n, v, t in CONTACT['phones'])}<a href="mailto:{CONTACT['email']}">{CONTACT['email']}</a></nav>
       <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfix</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="{LIVE}">Live ERP demo</a></nav>
       <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
     </div>
@@ -56,7 +57,7 @@ CTA = f'''
     <section class="cta" aria-labelledby="cta-title">
       <div class="wrap cta-in">
         <div><h2 id="cta-title">See it with your own numbers.</h2><p>Try the working ERP with sample data, or follow an order through the 3D city.</p></div>
-        <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
+        <div class="row"><a class="btn bright" href="operations.html#demo">Explore demo</a><a class="btn ghost" href="operations.html#contact">Contact sales</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
       </div>
     </section>'''
 
@@ -137,6 +138,20 @@ def unique_section(head_id, title, lede):
       </div>
     </section>'''
 
+def contact_section():
+    mail = f"mailto:{CONTACT['email']}?subject={CONTACT['subject'].replace(' ', '%20')}"
+    cards = ''.join(f'<li><a href="tel:{t}"><span>{esc(n)}</span><strong>{esc(v)}</strong><em>Call</em></a></li>' for n, v, t in CONTACT['phones'])
+    cards += f'<li><a href="{mail}"><span>Email</span><strong>{CONTACT["email"]}</strong><em>Send an email</em></a></li>'
+    return f'''
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Talk to {esc(CONTACT['company'])}.</h2>
+        <p class="lede">Book a demo, ask about editions or plan your move from Tally. Our sales team will walk you through PROfix with your own processes.</p>
+        <ul class="contact-cards">{cards}</ul>
+        <a class="btn solid" href="{mail}">Book a demo</a>
+      </div>
+    </section>'''
+
 def overview():
     sales_bars = '<ol class="weekbars" aria-label="Weekly net sales in AED">' + ''.join(f'<li><span>{v}k</span><i style="--h:{h}%"></i><span>{w}</span></li>' for v, h, w in [(32.4, 51, '1–7 May'), (41.2, 65, '8–14 May'), (47.8, 76, '15–21 May'), (63.2, 100, '22–31 May')]) + '</ol>'
     scr = screen('', 'Operations overview', [('Net sales', 'AED 184,600'), ('Open orders', '24'), ('Low-stock items', '8'), ('Receivables', 'AED 62,480')], 'Sales by week (AED)', sales_bars,
@@ -191,7 +206,7 @@ def overview():
       <ol class="flowline tight"><li><h3>Quote</h3><p>Prepare quantities and pricing for a customer.</p></li><li><h3>Confirm</h3><p>Turn the accepted quote into an order and reserve stock.</p></li><li><h3>Invoice</h3><p>Bill the customer and review the outstanding balance.</p></li></ol>
       <div class="row"><a class="btn solid" href="ecosystem-3d.html#step-1">Follow it in the 3D city</a><a class="btn quiet" href="{LIVE}">Try the live ERP demo</a></div>
       <p class="note">Illustrative workflow with sample data.</p>
-    </dialog>'''
+    </dialog>{contact_section()}'''
     return page('operations.html', 'Why PROfix', 'PROfix ERP for UAE businesses: AI built in, VAT and e-invoicing, WhatsApp, Arabic, and every department in one system.', body)
 
 if __name__ == '__main__':
