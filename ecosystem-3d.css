@@ -217,9 +217,8 @@ a,button,select,input,label{touch-action:manipulation}
 @media(orientation:landscape) and (max-height:520px){.ledger dt{font-size:.75rem}}
 /* phones: the step card stays pinned under the header while its step is on screen */
 @media(max-width:720px) and (orientation:portrait){
- .step{align-items:flex-start;padding:0 var(--edge);min-height:100svh}
+ .step{align-items:flex-start;padding:0 var(--edge) calc(var(--ch,150px) + 40px);min-height:100svh}
  .step-card{position:sticky;top:74px;margin-top:74px;box-shadow:0 14px 40px -12px #0b153080}
- .journey .step:last-child{min-height:calc(100svh + var(--ch,150px))}
 }
 .close-contact{margin-top:22px;font-size:1rem;text-shadow:0 1px 10px #060d20}
 .close-contact a{display:inline-block;padding:10px 0;font-weight:700;text-underline-offset:4px}
@@ -242,3 +241,11 @@ a,button,select,input,label{touch-action:manipulation}
  .more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
  .more-body{padding-bottom:8px}
 }
+/* phones held upright: smaller headline, and the figures bar waits until the order story starts */
+@media(max-width:720px) and (orientation:portrait){
+ .hero h1{font-size:clamp(2.05rem,9.4vw,3.2rem);line-height:1.02}
+ .hero-copy{gap:14px}
+ .console{transition:translate .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+ .console.away{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
+}
+@media(max-width:720px) and (orientation:portrait) and (prefers-reduced-motion:reduce){.console{transition:none}}

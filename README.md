@@ -35,7 +35,7 @@ Settings → Pages → Build and deployment → Deploy from a branch → `main`,
 | `operations.html` | Why PROfix: unique features, all modules, industries, editions, demo |
 | `sales.html`, `inventory.html`, `purchasing.html`, `finance.html`, `crm.html`, `hr.html`, `manufacturing.html`, `projects.html` | One page per module, each with a playable lifecycle |
 
-The words and sample figures live in `tools/content.py`. Features there come from the PROfix app's own edition catalog. To change copy, edit it and run `python3 tools/build.py .` from the repository folder.
+The words and sample figures live in `tools/content.py`. Features there come from the PROfix app's own edition catalog. To change copy, edit it and run `python3 tools/build.py .` from the repository folder. After any change to CSS or JavaScript, run `python3 tools/version.py` so browsers load the new files instead of cached ones.
 
 ## Tests
 
