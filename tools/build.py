@@ -24,9 +24,9 @@ def page(file, title, desc, body):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)} · PROfix ERP</title>
   <meta name="description" content="{esc(desc)}">
-  <meta name="theme-color" content="#111b32">
+  <meta name="theme-color" content="#f1f5fc">
   <link rel="icon" href="assets/profix.svg">
-  <link rel="preload" href="assets/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ecosystem-3d.css">
   <link rel="stylesheet" href="pages.css">
   <script defer src="pages.js"></script>

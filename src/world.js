@@ -161,7 +161,7 @@ export function buildWorld(scene, quality) {
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 6.8), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.z = .216; phone.add(scr); phone.position.set(14.6, G + 4.05, .4); phone.rotation.y = .88; scene.add(phone);
   const drawPhone = step => {
-    const m = metrics(step), c = cv.getContext('2d'), f = (w, s) => { c.font = `${w} ${s}px Jakarta, sans-serif`; };
+    const m = metrics(step), c = cv.getContext('2d'), f = (w, s) => { c.font = `${w} ${s}px Brand, sans-serif`; };
     c.fillStyle = '#f1f5fc'; c.fillRect(0, 0, 512, 1024); c.fillStyle = '#111b32'; c.fillRect(0, 0, 512, 190); c.fillStyle = '#fff'; f(700, 42); c.fillText('Owner insights', 36, 120); c.fillStyle = '#6fd8d8'; f(600, 24); c.fillText('All branches', 36, 158);
     [['On hand', m.hand + ' units'], ['Reserved', m.res + ' units'], ['Receivable', 'AED ' + m.rec.toLocaleString('en')], ['Payment received', 'AED ' + m.pay.toLocaleString('en')]].forEach(([a, b], i) => {
       const y = 222 + i * 128; c.fillStyle = i === 3 && m.pay ? '#6fd8d8' : '#fff'; c.beginPath(); c.roundRect(28, y, 456, 112, 18); c.fill(); c.fillStyle = i === 3 && m.pay ? '#111b32' : '#47546c'; f(600, 24); c.fillText(a, 52, y + 42); c.fillStyle = '#111b32'; f(700, 42); c.fillText(b, 52, y + 88); });
