@@ -184,3 +184,8 @@ MODULES = [
 ]
 NAMES = {m['file']: m['name'] for m in MODULES}
 BLURB = {m['file']: m['sum'] for m in MODULES}
+
+# Sales contact (from softtech.me)
+CONTACT = dict(company='Soft Tech Middle East', email='sales@softtech.me',
+  phones=[('Mobile', '+971 55 840 3588', '+971558403588'), ('Office', '+971 4 255 7559', '+97142557559')],
+  subject='PROfix demo request')
