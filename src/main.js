@@ -60,7 +60,7 @@ reset.onclick = () => { yawT = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; ya
 const todName = v => ['Dawn', 'Morning', 'Midday', 'Golden hour', 'Dusk', 'Night'][Math.round(v / 100)];
 tod.oninput = () => tod.setAttribute('aria-valuetext', todName(tod.value));
 
-const con = $('#console'); new ResizeObserver(() => con.parentNode.style.setProperty('--ch', con.offsetHeight + 'px')).observe(con);
+const con = $('#console'); const first = steps[0]; const away = () => con.classList.toggle('away', first.getBoundingClientRect().top > innerHeight * .6); addEventListener('scroll', away, { passive: true }); addEventListener('resize', away); away(); new ResizeObserver(() => con.parentNode.style.setProperty('--ch', con.offsetHeight + 'px')).observe(con);
 
 // phones held upright: keep the extra explore controls folded so the city stays in view
 const more = $('.more'), fold = matchMedia('(max-width: 720px) and (orientation: portrait)');
