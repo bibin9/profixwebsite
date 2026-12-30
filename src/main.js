@@ -62,6 +62,10 @@ tod.oninput = () => tod.setAttribute('aria-valuetext', todName(tod.value));
 
 const con = $('#console'); new ResizeObserver(() => con.parentNode.style.setProperty('--ch', con.offsetHeight + 'px')).observe(con);
 
+// phones held upright: keep the extra explore controls folded so the city stays in view
+const more = $('.more'), fold = matchMedia('(max-width: 720px) and (orientation: portrait)');
+const setFold = () => { if (more) more.open = !fold.matches; }; setFold(); fold.addEventListener('change', setFold);
+
 // ---------- product tabs ----------
 const tabs = $$('[role=tab]');
 const pick = i => tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = n !== i; });
@@ -100,6 +104,8 @@ function init() {
     a.fromArray(B.p).sub(b.fromArray(B.t)); sph.setFromVector3(a); let dt = sph.theta - s1.t; dt = ((dt + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
     const ex = clamp(1 - Math.abs(s - 9), 0, 1);
     sph.set(s1.r + (sph.radius - s1.r) * f + Math.sin(f * Math.PI) * Math.abs(dt) * 7, s1.p + (sph.phi - s1.p) * f, s1.t + dt * f + yaw * ex);
+    // phones held upright: explore from higher up and further back, so the whole city fits above the panel
+    if (small.matches && W < H) { sph.phi += (.6 - sph.phi) * ex; sph.radius *= 1 + .38 * ex; }
     sph.phi = clamp(sph.phi + pitch * ex, .25, 1.45); vT.addScaledVector(foc, ex);
     const asp = W / H; sph.radius *= (asp < .8 ? 1.42 : asp < 1.2 ? 1.22 : asp < 1.5 ? 1.08 : 1) * (1 + (zoom - 1) * ex);
     vP.setFromSpherical(sph).add(vT); vP.y = Math.max(vP.y, 1.6); cam.position.copy(vP); cam.lookAt(vT);
@@ -107,8 +113,8 @@ function init() {
     // leave room for the copy: city sits right of it on wide screens, above or below it on narrow ones
     const close = clamp(s - 9, 0, 1); let ox, oy;
     if (asp < .8 && small.matches) { // phones: step card pinned at the top, figures at the bottom, city in between
-      ox = 0; const base = s < 1 ? -.17 * (1 - s) - .07 * s : -.07, w = clamp(s - 8, 0, 1) * (1 - close);
-      oy = base * (1 - w) * (1 - close) + .2 * w + .07 * close;
+      const base = s < 1 ? -.17 * (1 - s) - .07 * s : -.07, w = clamp(s - 8, 0, 1) * (1 - close);
+      oy = base * (1 - w) * (1 - close) + .26 * w + .07 * close; ox = -.07 * w;
     } else if (asp < .8) { ox = 0; oy = s < 1 ? -.17 * (1 - s) + .17 * s : .17 + (.2 - .17) * ex - .1 * close; } else { ox = -.17 * (1 - close) - .1 * close; oy = close * .1 + .03 * clamp(s, 0, 1) - .06 * (1 - clamp(s, 0, 1)); ox -= .06 * (1 - clamp(s, 0, 1)); }
     cam.aspect = asp; cam.setViewOffset(W, H, W * ox, H * oy, W, H);
   };
