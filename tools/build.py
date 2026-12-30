@@ -24,6 +24,17 @@ def page(file, title, desc, body):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)} · PROfix ERP</title>
   <meta name="description" content="{esc(desc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PROfix ERP">
+  <meta property="og:title" content="{esc(title)} · PROfix ERP">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="https://bibin9.github.io/profixwebsite/{file}">
+  <meta property="og:image" content="https://bibin9.github.io/profixwebsite/assets/og-profix.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PROfix: one platform, every department, shown as a 3D city">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bibin9.github.io/profixwebsite/{file}">
   <meta name="theme-color" content="#f1f5fc">
   <link rel="icon" href="assets/profix.svg">
   <link rel="preload" href="assets/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
