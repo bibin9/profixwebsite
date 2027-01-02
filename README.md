@@ -37,6 +37,10 @@ Settings → Pages → Build and deployment → Deploy from a branch → `main`,
 
 The words and sample figures live in `tools/content.py`. Features there come from the PROfixs app's own edition catalog. To change copy, edit it and run `python3 tools/build.py .` from the repository folder. After any change to CSS or JavaScript, run `python3 tools/version.py` so browsers load the new files instead of cached ones.
 
+## The small "s"
+
+The name is shown with a small "s" everywhere. The typefaces in `assets/` draw it that way (made with `scripts/brand-font.py` in the app's repository), so the pages simply say "PROfixs". If a typeface is replaced, run that script on the new file.
+
 ## Tests
 
 ```bash

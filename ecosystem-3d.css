@@ -33,7 +33,7 @@ button{cursor:pointer}
 .bar.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;letter-spacing:-.055em;text-decoration:none}
 .logo img{border-radius:8px;box-shadow:0 0 0 1px #ffffff40}
-.logo small{font-size:.7em}
+.logo small{font-size:.5em}
 .bar nav{display:flex;align-items:center;gap:clamp(14px,2.5vw,36px);font-weight:600}
 .bar nav a{text-decoration:none}.bar nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
 .bar:not(.on) nav .btn{background:#fff;color:var(--navy)}
