@@ -1,5 +1,5 @@
 export const DEPTS = {
-  command: { name: 'PROfix command center', at: [0, 0], h: 15.4, text: 'See orders, stock and finance together in the same operating view.', link: 'operations' },
+  command: { name: 'PROfixs command center', at: [0, 0], h: 15.4, text: 'See orders, stock and finance together in the same operating view.', link: 'operations' },
   warehouse: { name: 'Warehouse', at: [-13.6, -11], h: 5, text: 'Reserve stock, pick orders and track what moves between warehouses.', link: 'inventory' },
   retail: { name: 'Retail', at: [0, 11.4], h: 4.2, text: 'Turn an accepted quote into a sales order and see its fulfilment status.', link: 'sales' },
   procurement: { name: 'Procurement', at: [-15.5, 0.4], h: 7.6, text: 'Receive incoming shipments against supplier orders and update stock.', link: 'purchasing' },

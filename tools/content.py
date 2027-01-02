@@ -1,4 +1,4 @@
-# All copy and sample data for the PROfix website. Features come from the PROfix app's own catalog (bibin9/profix).
+# All copy and sample data for the PROfixs website. Features come from the PROfixs app's own catalog (bibin9/profix).
 LIVE = 'https://bibin9.github.io/TradeERP/'
 
 # icons: 24x24 line drawings, stroke = currentColor
@@ -15,15 +15,15 @@ ICON = {
  'layers': '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
 }
 
-# What makes PROfix different, shown on the home page and the overview
+# What makes PROfixs different, shown on the home page and the overview
 UNIQUE = [
- ('spark', 'AI that does the typing', 'Snap a supplier bill, delivery note or Emirates ID and PROfix turns it into a draft. Ask for “a quote for Corniche at last month’s prices”, or ask questions about the business in plain words.'),
+ ('spark', 'AI that does the typing', 'Snap a supplier bill, delivery note or Emirates ID and PROfixs turns it into a draft. Ask for “a quote for Corniche at last month’s prices”, or ask questions about the business in plain words.'),
  ('chart', 'See problems before they happen', 'A 13-week cash forecast, a demand forecast that says what to reorder before it runs out, and checks that catch duplicate bills and unusual entries.'),
  ('flag', 'Made for the UAE', 'VAT 201 and corporate tax, post-dated cheques, Emirates ID and visa expiry alerts, and WPS payroll with end-of-service gratuity.'),
  ('send', 'E-invoicing on Peppol', 'Tax invoices go out in PINT AE through your accredited service provider, and you can follow each one until it is reported to the FTA.'),
  ('chat', 'WhatsApp, built in', 'Send invoices, quotations, statements and payment reminders on WhatsApp in English or Arabic, and see when they are delivered and read.'),
  ('lang', 'Arabic and English', 'Switch the whole screen to Arabic, laid out right to left, with one click.'),
- ('grid', 'Only the screens you use', 'Pick trading, retail, services, manufacturing or contracting. PROfix hides the rest, and opens every screen from just four menus.'),
+ ('grid', 'Only the screens you use', 'Pick trading, retail, services, manufacturing or contracting. PROfixs hides the rest, and opens every screen from just four menus.'),
  ('import', 'Leave Tally behind', 'Import items, opening stock, customers, suppliers, staff and balances from Tally or Excel. Every row is checked before anything is saved.'),
  ('layers', 'Grows with you', 'Start with five users. Add approvals, payroll and the CRM pipeline, then group companies, a workflow builder, the API and a WooCommerce shop.'),
 ]
@@ -85,7 +85,7 @@ MODULES = [
   mk=['Requested','From stock','Ordered','Received'],
   lc=[S('Material request','Abu Dhabi asks for 120 LED drivers. A manager approves the request before anything is bought.','MR-0091','Approved','ok',[('Branch','Abu Dhabi'),('Item','LED driver 40W'),('Needed by','Next week')],['120','0','0','0']),
       S('Use spare stock first','Transfer what’s spare moves 40 drivers from Dubai Main, where stock is above its reorder level.','TRF-0064','Draft','info',[('From','Dubai Main'),('Quantity','40'),('Still to buy','80')],['120','40','0','0']),
-      S('Supplier quotes','Three suppliers quote for the other 80. PROfix compares price and lead time and marks the lowest.','RFQ-0033','Compared','info',[('Lowest','AED 38 a unit'),('Lead time','5 days'),('Suppliers','3')],['120','40','0','0']),
+      S('Supplier quotes','Three suppliers quote for the other 80. PROfixs compares price and lead time and marks the lowest.','RFQ-0033','Compared','info',[('Lowest','AED 38 a unit'),('Lead time','5 days'),('Suppliers','3')],['120','40','0','0']),
       S('Purchase order','The award raises a purchase order at the quoted price, inside the approval limit.','PO-0419','Approved','ok',[('Supplier','Gulf Electro Supply'),('Value','AED 3,040'),('Approval','Within limit')],['120','40','80','0']),
       S('Goods receipt','Sixty drivers arrive. The receipt records them and keeps the other twenty open.','GRN-0217','Part received','mid',[('Received','60 of 80'),('Warehouse','Abu Dhabi'),('Outstanding','20')],['120','40','80','60']),
       S('Three-way match','The supplier’s bill matches the order price and the quantity received, so it can be paid.','BILL-0343','Matched','ok',[('Bill','AED 2,280'),('Order × received','AED 2,280'),('Status','Ready to pay')],['120','40','80','60'])],
@@ -103,7 +103,7 @@ MODULES = [
   lc=[S('Invoice posted','The sales invoice posts itself: receivables up, sales and VAT booked. No one types a journal.','INV-0939','Posted','ok',[('Debit','Receivables 4,800'),('Credit','Sales and VAT'),('E-invoice','Sent to ASP')],['AED 67,280','AED 38,920','AED 128,500','3']),
       S('Bill posted','The matched supplier bill lands in payables with its VAT input.','BILL-0343','Posted','ok',[('Supplier','Gulf Electro Supply'),('Amount','AED 2,280'),('Due','30 days')],['AED 67,280','AED 41,200','AED 128,500','3']),
       S('Customer receipt','The customer’s payment goes to the bank and clears the invoice.','REC-0282','Recorded','ok',[('Amount','AED 4,800'),('Into','Bank account'),('Applied to','INV-0939')],['AED 62,480','AED 41,200','AED 133,300','4']),
-      S('Supplier payment','PROfix pays the oldest bills first, so nothing ages by mistake.','PAY-0150','Paid','ok',[('Amount','AED 2,280'),('Applied to','BILL-0343'),('Method','Bank transfer')],['AED 62,480','AED 38,920','AED 131,020','5']),
+      S('Supplier payment','PROfixs pays the oldest bills first, so nothing ages by mistake.','PAY-0150','Paid','ok',[('Amount','AED 2,280'),('Applied to','BILL-0343'),('Method','Bank transfer')],['AED 62,480','AED 38,920','AED 131,020','5']),
       S('Bank reconciliation','Bank matching pairs each statement line with its entry. The difference reaches zero.','BANK-DEC','Reconciled','ok',[('Statement','MT940 imported'),('Matched','5 lines'),('Difference','AED 0')],['AED 62,480','AED 38,920','AED 131,020','0']),
       S('VAT return','The VAT 201 summary by emirate is ready for the period, straight from the books.','VAT-Q4','Ready','info',[('Return','VAT 201'),('Split','By emirate'),('Period','Quarter')],['AED 62,480','AED 38,920','AED 131,020','0'])],
   feats=[('Books that write themselves','Receipts, deliveries, invoices, bills, payments and payroll post to the ledger as double entries.'),
@@ -152,7 +152,7 @@ MODULES = [
   flow=[('Plan production','Turn demand and stock levels into a production plan.'),('Make it','Release work orders, issue materials and record output.'),('Check and stock','Inspect the goods and move finished stock into the warehouse at its real cost.')],
   mk=['Raw materials','Work in progress','Finished goods','Cost a unit'],
   lc=[S('Production plan','Demand for LED high bays is above stock, so the plan calls for 200 units this week.','PP-0019','Planned','info',[('Product','LED high bay 150W'),('Quantity','200'),('Due','Thursday')],['1,600 parts','0','40','AED 0']),
-      S('Bill of materials','Each high bay needs a housing, a driver and two diffusers. PROfix checks the parts are in stock.','BOM-HB150','Available','ok',[('Housing','1 each'),('LED driver','1 each'),('Diffuser','2 each')],['1,600 parts','0','40','AED 0']),
+      S('Bill of materials','Each high bay needs a housing, a driver and two diffusers. PROfixs checks the parts are in stock.','BOM-HB150','Available','ok',[('Housing','1 each'),('LED driver','1 each'),('Diffuser','2 each')],['1,600 parts','0','40','AED 0']),
       S('Work order','The work order is released and the materials are issued to the production floor.','WO-0071','In progress','mid',[('Issued','800 parts'),('Line','Assembly 2'),('Shift','Morning')],['800 parts','200 units','40','AED 0']),
       S('Subcontracting','The housings go out for powder coating and come back against the same order.','SC-0012','Returned','ok',[('Subcontractor','Coating partner'),('Sent','200 housings'),('Charge','AED 1,400')],['800 parts','200 units','40','AED 0']),
       S('Quality inspection','A sample is inspected before release. It passes.','QI-0058','Passed','ok',[('Sample','20 units'),('Defects','0'),('Inspector','QC team')],['800 parts','200 units','40','AED 0']),
@@ -188,4 +188,4 @@ BLURB = {m['file']: m['sum'] for m in MODULES}
 # Sales contact (from softtech.me)
 CONTACT = dict(company='Soft Tech Middle East', email='sales@softtech.me',
   phones=[('Mobile', '+971 55 840 3588', '+971558403588'), ('Office', '+971 4 255 7559', '+97142557559')],
-  subject='PROfix demo request')
+  subject='PROfixs demo request')

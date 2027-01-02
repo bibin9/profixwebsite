@@ -102,7 +102,7 @@ export function buildWorld(scene, quality) {
   box(0, G + 9.9, 0, 4.1, .1, 4.1, 'glow', 0, 0); box(0, G + 10, 0, 3.6, .7, 3.6, 'navy');
   for (const s of [-1, 1]) { box(s * 2.72, G + .6, 2.72, .2, 9.2, .2, 'navy'); }
   box(0, G + .6, 3.2, 2.4, 1.5, .9, 'glass'); box(0, G + 2.1, 3.5, 3, .14, 1.7, 'navy');
-  // the PROfix mark, standing on the roof
+  // the PROfixs mark, standing on the roof
   const mark = new THREE.Group(), markW = new THREE.MeshStandardMaterial({ color: '#f1f5fc', emissive: '#f1f5fc', emissiveIntensity: .4, roughness: .4 }), markA = new THREE.MeshStandardMaterial({ color: '#6fd8d8', emissive: '#6fd8d8', emissiveIntensity: .6, roughness: .4 });
   const poly = (pts, m, dep = 2.4) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a - 16, 16 - b))), { depth: dep, bevelEnabled: true, bevelSize: .16, bevelThickness: .16, bevelSegments: 2 }); g.translate(0, 0, -dep / 2); mark.add(new THREE.Mesh(g, m)); };
   poly([[6.5, 13], [11.1, 13], [11.1, 26], [6.5, 26]], markW); poly([[13, 13], [17.6, 13], [26, 26], [21.4, 26]], markW, 2.2); poly([[13, 26], [17.6, 26], [26, 13], [21.4, 13]], markA, 2.6);

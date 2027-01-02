@@ -146,7 +146,7 @@ tbody th,tbody td{border-top:1px solid var(--line);padding:9px 6px 9px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* what makes PROfix different (home page and overview) */
+/* what makes PROfixs different (home page and overview) */
 .why{position:relative;z-index:4;background:#fff;padding:clamp(70px,9vw,130px) 0}
 .why-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
 .why-head h2{font-size:clamp(2.3rem,5vw,4.9rem);max-width:12ch}
