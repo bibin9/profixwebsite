@@ -1,5 +1,8 @@
 # All copy and sample data for the PROfixs website. Features come from the PROfixs app's own catalog (bibin9/profix).
 LIVE = 'https://bibin9.github.io/TradeERP/'
+# The signed-in app. Its download page makes the Tally connector file for the company that asks for it.
+APP = 'https://profix-uat.up.railway.app'
+CONNECTOR = APP + '/#/settings/tally-connector'
 
 # icons: 24x24 line drawings, stroke = currentColor
 ICON = {

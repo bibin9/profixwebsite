@@ -36,7 +36,7 @@ for (const [name,opt] of [['desktop',{viewport:{width:1366,height:820}}],['phone
   }
   await c.close();
 }
-if(!process.argv[2]||process.argv[2]==='links'){ if(process.argv[2]==='links'){ const c0=await b.newContext(); for(const f of [...mods.map(x=>x+'.html'),'operations.html','ecosystem-3d.html?flat']){ const p0=await c0.newPage(); await p0.goto(B+f); for (const l of await p0.$$eval('a[href]',a=>a.map(x=>x.href))) { const u=l.split('#')[0]; if(u.startsWith(B)&&linkOk[u]===undefined) linkOk[u]=(await c0.request.get(u)).ok(); if(l.startsWith(B)&&l.includes('#')) seen.add(l);} await p0.close(); } }
+if(!process.argv[2]||process.argv[2]==='links'){ if(process.argv[2]==='links'){ const c0=await b.newContext(); for(const f of [...mods.map(x=>x+'.html'),'operations.html','tally-connector.html','ecosystem-3d.html?flat']){ const p0=await c0.newPage(); await p0.goto(B+f); for (const l of await p0.$$eval('a[href]',a=>a.map(x=>x.href))) { const u=l.split('#')[0]; if(u.startsWith(B)&&linkOk[u]===undefined) linkOk[u]=(await c0.request.get(u)).ok(); if(l.startsWith(B)&&l.includes('#')) seen.add(l);} await p0.close(); } }
 // every #anchor link lands on an element that exists
 const c=await b.newContext(); const p=await c.newPage(); let missing=[];
 for (const l of seen){ await p.goto(l); const id=new URL(l).hash.slice(1); if(!(await p.$('#'+id))) missing.push(l); }
