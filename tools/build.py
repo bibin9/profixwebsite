@@ -224,11 +224,12 @@ def connector_page():
     """Where a customer gets the Tally connector. The file is made for one company, so the button opens the signed-in app."""
     steps = [('Open port 9000 in Tally', 'On the PC where Tally runs, press Alt+Z in TallyPrime, then Configure, then Client/Server configuration. Set TallyPrime acts as to Both and Port to 9000. Save and restart Tally.'),
              ('Download and run', 'On that same PC, click Download the connector, sign in to PROfixs and click the download button there. Double-click the file. It needs no administrator rights.'),
-             ('Choose your company and start', 'Back in PROfixs, choose your Tally company and check what will come in. Nothing is added until you click Start.')]
+             ('Choose your company and start', 'Back in PROfixs, choose your Tally company and your start date, and compare the balances with Tally. Nothing is added until you click the button.')]
     brings = [('Customers and suppliers', 'New ones in Tally appear in PROfixs by themselves. Names you already have are not added twice.'),
               ('Ledgers and items', 'Ledgers land under the right account groups, and items come with their units.'),
+              ('Open bills, balances and stock', 'Brought in once, at the first connect, as they stood the day before you start. You compare them with Tally before they are posted.'),
               ('Past sales for last rates', 'Sales invoices come in as history, so your team sees what each customer last paid.'),
-              ('Your Tally stays as it is', 'The connector only reads. It never writes to Tally, and nothing is posted to your books in PROfixs.')]
+              ('Your Tally stays as it is', 'The connector only reads. It never writes to Tally and never changes anything there.')]
     body = f'''
     <section class="phero" aria-labelledby="tc-title">
       <div class="wrap phero-in">
