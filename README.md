@@ -33,6 +33,7 @@ Settings → Pages → Build and deployment → Deploy from a branch → `main`,
 | --- | --- |
 | `ecosystem-3d.html` | Home: the 3D city, the order lifecycle, product screens, what makes PROfixs different |
 | `operations.html` | Why PROfixs: unique features, all modules, industries, editions, demo |
+| `tally-connector.html` | The Tally connector: steps, and the button that opens its download page in the app (`CONNECTOR` in `tools/content.py`) |
 | `sales.html`, `inventory.html`, `purchasing.html`, `finance.html`, `crm.html`, `hr.html`, `manufacturing.html`, `projects.html` | One page per module, each with a playable lifecycle |
 
 The words and sample figures live in `tools/content.py`. Features there come from the PROfixs app's own edition catalog. To change copy, edit it and run `python3 tools/build.py .` from the repository folder. After any change to CSS or JavaScript, run `python3 tools/version.py` so browsers load the new files instead of cached ones.

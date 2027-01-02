@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const B='http://127.0.0.1:4188/'; const pages=['ecosystem-3d.html?flat','ecosystem-3d.html','operations.html','sales.html','inventory.html','purchasing.html','finance.html','crm.html','hr.html','manufacturing.html','projects.html'];
+const B='http://127.0.0.1:4188/'; const pages=['ecosystem-3d.html?flat','ecosystem-3d.html','operations.html','sales.html','inventory.html','purchasing.html','finance.html','crm.html','hr.html','manufacturing.html','projects.html','tally-connector.html'];
 const sizes=[['small phone',360,740],['phone',390,844],['large phone',430,932],['landscape',844,390],['tablet',768,1024]];
 const b=await chromium.launch({executablePath:process.env.PW_CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const want=process.argv[2];

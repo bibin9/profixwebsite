@@ -57,7 +57,7 @@ def page(file, title, desc, body):
       <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
       <nav aria-label="Modules"><h2>Modules</h2>{mods}</nav>
       <nav aria-label="Contact"><h2>Contact {esc(CONTACT['company'])}</h2>{"".join(f'<a href="tel:{t}">{esc(n)}: {esc(v)}</a>' for n, v, t in CONTACT['phones'])}<a href="mailto:{CONTACT['email']}">{CONTACT['email']}</a></nav>
-      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfixs</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="{LIVE}">Live ERP demo</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfixs</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="{LIVE}">Live ERP demo</a><a href="tally-connector.html">Tally connector</a></nav>
       <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
     </div>
   </footer>
@@ -220,10 +220,41 @@ def overview():
     </dialog>{contact_section()}'''
     return page('operations.html', 'Why PROfixs', 'PROfixs ERP for UAE businesses: AI built in, VAT and e-invoicing, WhatsApp, Arabic, and every department in one system.', body)
 
+def connector_page():
+    """Where a customer gets the Tally connector. The file is made for one company, so the button opens the signed-in app."""
+    steps = [('Open port 9000 in Tally', 'On the PC where Tally runs, press Alt+Z in TallyPrime, then Configure, then Client/Server configuration. Set TallyPrime acts as to Both and Port to 9000. Save and restart Tally.'),
+             ('Download and run', 'On that same PC, click Download the connector, sign in to PROfixs and click the download button there. Double-click the file. It needs no administrator rights.'),
+             ('Choose your company and start', 'Back in PROfixs, choose your Tally company and check what will come in. Nothing is added until you click Start.')]
+    brings = [('Customers and suppliers', 'New ones in Tally appear in PROfixs by themselves. Names you already have are not added twice.'),
+              ('Ledgers and items', 'Ledgers land under the right account groups, and items come with their units.'),
+              ('Past sales for last rates', 'Sales invoices come in as history, so your team sees what each customer last paid.'),
+              ('Your Tally stays as it is', 'The connector only reads. It never writes to Tally, and nothing is posted to your books in PROfixs.')]
+    body = f'''
+    <section class="phero" aria-labelledby="tc-title">
+      <div class="wrap phero-in">
+        <div class="phero-copy">
+          <p class="kicker">Tally connector</p>
+          <h1 id="tc-title">Connect Tally to PROfixs.</h1>
+          <p>A small program on the PC where Tally runs. New customers, suppliers, ledgers, items and sales then reach PROfixs by themselves.</p>
+          <div class="row"><a class="btn bright" href="{CONNECTOR}">Download the connector</a><a class="btn ghost" href="#steps">See the steps</a></div>
+          <p>For PROfixs administrators, on Windows 10 or 11. You sign in first, because each file is made for one company and works once.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Set up in three steps.</h2>
+      <ol class="flowline">{"".join(f"<li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for a, b in steps)}</ol>
+    </section>
+    <section class="sec feats-sec" aria-labelledby="brings-title">
+      <div class="wrap"><h2 id="brings-title">What comes across.</h2><ul class="feats">{"".join(f"<li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for a, b in brings)}</ul></div>
+    </section>{CTA}'''
+    return page('tally-connector.html', 'Tally connector', 'Connect Tally to PROfixs ERP: new customers, suppliers, ledgers, items and sales come across by themselves. Tally is only read.', body)
+
 if __name__ == '__main__':
     import sys; out = sys.argv[1]
     for m in MODULES: open(f'{out}/{m["file"]}', 'w').write(module_page(m))
     open(f'{out}/operations.html', 'w').write(overview())
+    open(f'{out}/tally-connector.html', 'w').write(connector_page())
     # home page additions: unique features section and an All modules link (nothing removed)
     p = f'{out}/ecosystem-3d.html'; s = open(p).read()
     if 'id="why"' not in s:
