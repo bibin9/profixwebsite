@@ -45,7 +45,7 @@ def page(file, title, desc, body):
 <body class="page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar on">
-    <a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfixs</span></a>
+    <a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix<small>s</small></span></a>
     <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Main navigation">{nav}<a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
   </header>
@@ -53,7 +53,7 @@ def page(file, title, desc, body):
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfixs</span></a>
+      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix<small>s</small></span></a>
       <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
       <nav aria-label="Modules"><h2>Modules</h2>{mods}</nav>
       <nav aria-label="Contact"><h2>Contact {esc(CONTACT['company'])}</h2>{"".join(f'<a href="tel:{t}">{esc(n)}: {esc(v)}</a>' for n, v, t in CONTACT['phones'])}<a href="mailto:{CONTACT['email']}">{CONTACT['email']}</a></nav>

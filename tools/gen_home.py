@@ -52,7 +52,7 @@ html=f'''<!doctype html>
   <a class="skip" href="#main">Skip to content</a>
   <div id="world" aria-hidden="true"><canvas></canvas></div>
   <header class="bar">
-    <a class="logo" href="#top" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfixs</span></a>
+    <a class="logo" href="#top" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix<small>s</small></span></a>
     <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Main navigation"><a href="#top" aria-current="page">Overview</a><a href="sales.html">Sales</a><a href="inventory.html">Inventory</a><a href="purchasing.html">Purchasing</a><a href="finance.html">Finance</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
   </header>
