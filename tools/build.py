@@ -8,7 +8,7 @@ def bars(rows, money=False):
 def table(h, rows):
     return '<table><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td><span class="state {c}">{d}</span></td></tr>' for a, b, c, d in rows) + '</tbody></table>'
 def screen(crumb, ov, ms, cap, chart, tb):
-    return f'''<div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP{(" / " + esc(crumb)) if crumb else ""}</span><span>Sample data</span></div>
+    return f'''<div class="stage3d"><div class="screen"><div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfixs ERP{(" / " + esc(crumb)) if crumb else ""}</span><span>Sample data</span></div>
           <div class="screen-body"><div class="screen-head"><h2>{ov}</h2><span>May 2026, all branches</span></div>
           <dl class="kpis k{len(ms)}">{"".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in ms)}</dl>
           <div class="screen-cols"><figure><figcaption>{cap}</figcaption>{chart}</figure><div>{tb}</div></div></div></div></div>'''
@@ -22,17 +22,17 @@ def page(file, title, desc, body):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)} · PROfix ERP</title>
+  <title>{esc(title)} · PROfixs ERP</title>
   <meta name="description" content="{esc(desc)}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PROfix ERP">
-  <meta property="og:title" content="{esc(title)} · PROfix ERP">
+  <meta property="og:site_name" content="PROfixs ERP">
+  <meta property="og:title" content="{esc(title)} · PROfixs ERP">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="https://profixerp.com/{file}">
   <meta property="og:image" content="https://profixerp.com/assets/og-profix.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PROfix: one platform, every department, shown as a 3D city">
+  <meta property="og:image:alt" content="PROfixs: one platform, every department, shown as a 3D city">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://profixerp.com/{file}">
   <meta name="theme-color" content="#f1f5fc">
@@ -45,7 +45,7 @@ def page(file, title, desc, body):
 <body class="page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar on">
-    <a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfix</span></a>
+    <a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="36" height="36"><span>PROfixs</span></a>
     <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Main navigation">{nav}<a class="btn solid" href="operations.html#demo">Explore demo</a></nav>
   </header>
@@ -53,11 +53,11 @@ def page(file, title, desc, body):
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfix home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfix</span></a>
+      <div class="foot-brand"><a class="logo" href="ecosystem-3d.html" aria-label="PROfixs home"><img src="assets/profix.svg" alt="" width="32" height="32"><span>PROfixs</span></a>
       <p>ERP for trading, retail, services, manufacturing and contracting businesses in the UAE.</p></div>
       <nav aria-label="Modules"><h2>Modules</h2>{mods}</nav>
       <nav aria-label="Contact"><h2>Contact {esc(CONTACT['company'])}</h2>{"".join(f'<a href="tel:{t}">{esc(n)}: {esc(v)}</a>' for n, v, t in CONTACT['phones'])}<a href="mailto:{CONTACT['email']}">{CONTACT['email']}</a></nav>
-      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfix</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="{LIVE}">Live ERP demo</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="ecosystem-3d.html">The 3D ecosystem</a><a href="operations.html">Why PROfixs</a><a href="operations.html#editions">Editions</a><a href="operations.html#demo">Explore demo</a><a href="{LIVE}">Live ERP demo</a></nav>
       <p class="foot-note">Figures on this site are sample data from a fictional company.</p>
     </div>
   </footer>
@@ -79,7 +79,7 @@ def lifecycle(m):
     return f'''
     <section class="lc" id="lifecycle" aria-labelledby="lc-title">
       <div class="wrap">
-        <div class="lc-head"><h2 id="lc-title">Watch one {esc(m['cycle'])}, start to finish.</h2><p>Press play, or pick any step. The figures change as the work moves through PROfix.</p></div>
+        <div class="lc-head"><h2 id="lc-title">Watch one {esc(m['cycle'])}, start to finish.</h2><p>Press play, or pick any step. The figures change as the work moves through PROfixs.</p></div>
         <div class="lc-box" data-lc>
           <div class="console lc-console">
             <div class="console-top">
@@ -95,7 +95,7 @@ def lifecycle(m):
               <div class="lc-progress" aria-hidden="true"><i data-lc-bar></i></div>
             </div>
             <div class="stage3d"><div class="screen lc-screen">
-              <div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfix ERP / {esc(m['name'])}</span><span>Sample data</span></div>
+              <div class="screen-bar"><span><img src="assets/profix.svg" alt="" width="22" height="22">PROfixs ERP / {esc(m['name'])}</span><span>Sample data</span></div>
               <div class="screen-body">
                 <div class="doc-head"><strong data-lc-doc>{esc(s0['doc'])}</strong><span class="state {s0['tone']}" data-lc-status>{esc(s0['status'])}</span></div>
                 <dl class="doc-fields" data-lc-fields>{"".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in s0['fields'])}</dl>
@@ -157,7 +157,7 @@ def contact_section():
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title">Talk to {esc(CONTACT['company'])}.</h2>
-        <p class="lede">Book a demo, ask about editions or plan your move from Tally. Our sales team will walk you through PROfix with your own processes.</p>
+        <p class="lede">Book a demo, ask about editions or plan your move from Tally. Our sales team will walk you through PROfixs with your own processes.</p>
         <ul class="contact-cards">{cards}</ul>
         <a class="btn solid" href="{mail}">Book a demo</a>
       </div>
@@ -187,7 +187,7 @@ def overview():
         </div>
         {scr}
       </div>
-    </section>{unique_section('why-title', 'What makes PROfix different.', 'Nine reasons UAE businesses choose PROfix over a generic ERP.')}
+    </section>{unique_section('why-title', 'What makes PROfixs different.', 'Nine reasons UAE businesses choose PROfixs over a generic ERP.')}
     <section class="wrap sec" id="modules" aria-labelledby="modules-title">
       <h2 id="modules-title">Every department, one system.</h2>
       <p class="lede">Open any module to play its lifecycle and see the figures move.</p>
@@ -199,7 +199,7 @@ def overview():
     </section>
     <section class="wrap sec" id="industries" aria-labelledby="ind-title">
       <h2 id="ind-title">Set up for your industry.</h2>
-      <p class="lede">Pick one or more. PROfix switches on only the screens those businesses use.</p>
+      <p class="lede">Pick one or more. PROfixs switches on only the screens those businesses use.</p>
       <ul class="feats plain five">{inds}</ul>
     </section>
     <section class="sec feats-sec" id="editions" aria-labelledby="ed-title">
@@ -208,7 +208,7 @@ def overview():
     </section>
     <section class="cta" id="demo" aria-labelledby="demo-title">
       <div class="wrap cta-in">
-        <div><h2 id="demo-title">Follow an order through PROfix.</h2><p>Walk through a sample sale, from quotation to invoice, or try the working ERP with sample data.</p></div>
+        <div><h2 id="demo-title">Follow an order through PROfixs.</h2><p>Walk through a sample sale, from quotation to invoice, or try the working ERP with sample data.</p></div>
         <div class="row"><button type="button" class="btn bright" data-demo>Open sample walkthrough</button><a class="btn ghost" href="{LIVE}">Try the live ERP demo</a><a class="btn ghost" href="ecosystem-3d.html">Return to the ecosystem</a></div>
       </div>
     </section>
@@ -218,7 +218,7 @@ def overview():
       <div class="row"><a class="btn solid" href="ecosystem-3d.html#step-1">Follow it in the 3D city</a><a class="btn quiet" href="{LIVE}">Try the live ERP demo</a></div>
       <p class="note">Illustrative workflow with sample data.</p>
     </dialog>{contact_section()}'''
-    return page('operations.html', 'Why PROfix', 'PROfix ERP for UAE businesses: AI built in, VAT and e-invoicing, WhatsApp, Arabic, and every department in one system.', body)
+    return page('operations.html', 'Why PROfixs', 'PROfixs ERP for UAE businesses: AI built in, VAT and e-invoicing, WhatsApp, Arabic, and every department in one system.', body)
 
 if __name__ == '__main__':
     import sys; out = sys.argv[1]
@@ -228,7 +228,7 @@ if __name__ == '__main__':
     p = f'{out}/ecosystem-3d.html'; s = open(p).read()
     if 'id="why"' not in s:
         s = s.replace('<a class="btn solid" href="operations.html#demo">Explore demo</a></nav>', '<a href="operations.html#modules">All modules</a><a class="btn solid" href="operations.html#demo">Explore demo</a></nav>', 1)
-        s = s.replace('\n    <section class="close"', unique_section('why-title', 'What makes PROfix different.', 'Nine reasons UAE businesses choose PROfix over a generic ERP.') + f'''
+        s = s.replace('\n    <section class="close"', unique_section('why-title', 'What makes PROfixs different.', 'Nine reasons UAE businesses choose PROfixs over a generic ERP.') + f'''
     <section class="allmods" aria-labelledby="mods-title">
       <div class="wrap"><h2 id="mods-title">Every department, one system.</h2>
       <ul class="modlinks">{"".join(f'<li><a href="{m["file"]}">{esc(m["name"])}</a></li>' for m in MODULES)}</ul></div>
